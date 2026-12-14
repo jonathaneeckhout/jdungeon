@@ -6,6 +6,26 @@ Health represents an entity’s life. Each entity has a maximum health value, wh
 
 When an entity’s health reaches 0, it is considered dead and normally can no longer interact with the game. Any exceptions, such as revival or scripted interactions, are defined by the game’s rules.
 
+## Mana
+Mana is a resource used by abilities that rely on magical power. The Mage uses
+Mana as its primary class resource. An entity’s current Mana cannot exceed its
+maximum Mana.
+
+## Rage
+Rage is a resource generated through close-range combat and spent on martial
+abilities. The Warrior uses Rage as its primary class resource. An entity’s
+current Rage cannot exceed its maximum Rage.
+
+## Focus
+Focus is a resource used by precise attacks and mobility abilities. The Ranger
+uses Focus as its primary class resource. An entity’s current Focus cannot
+exceed its maximum Focus.
+
+## Spirit
+Spirit is a resource used by martial techniques and utility abilities. The Monk
+uses Spirit as its primary class resource. An entity’s current Spirit cannot
+exceed its maximum Spirit.
+
 ## Defense
 Defense reduces the damage an entity takes. Damage reduction depends on the defender’s total defense, a constant k, and the attacker’s level:
 ```
