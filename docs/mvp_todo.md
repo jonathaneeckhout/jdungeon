@@ -26,7 +26,7 @@ Define one complete player journey and use it as the backbone of the MVP:
 
 ## Content scope
 
-- [ ] Number of classes and skills per class.
+- [x] Number of classes and skills per class.
 - [ ] Number of enemies and bosses.
 - [ ] Number of NPCs (ambient, quest givers, traders).
 - [ ] Number of quests and quest chains.
@@ -35,13 +35,15 @@ Define one complete player journey and use it as the backbone of the MVP:
 
 ## Combat rules
 
-- [ ] Attack speed and range.
-- [ ] Skill cooldowns.
-- [ ] Resource generation and costs (Mana, Rage, Focus, Spirit).
-- [ ] Damage formulas.
-- [ ] Healing rules.
-- [ ] Aggro and threat behavior.
-- [ ] Enemy respawn rules.
+Documented in [Combat rules and starter skills](gameplay/combat_rules.md).
+
+- [x] Attack speed and range.
+- [x] Skill cooldowns.
+- [x] Resource generation and costs (Mana, Rage, Focus, Spirit).
+- [x] Damage formulas.
+- [x] Healing rules.
+- [x] Aggro and threat behavior.
+- [x] Enemy respawn rules.
 
 ## Character lifecycle
 
@@ -56,7 +58,7 @@ Define one complete player journey and use it as the backbone of the MVP:
 
 - [ ] Experience curve.
 - [ ] Level-up rewards.
-- [ ] Skill unlock rules.
+- [x] Skill unlock rules.
 - [ ] Equipment requirements.
 - [ ] Death and respawn implementation.
 

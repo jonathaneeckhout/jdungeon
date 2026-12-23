@@ -11,6 +11,7 @@ The gameplay design is documented in [docs/gameplay](docs/gameplay):
 - [Gameplay overview](docs/gameplay/overview.md)
 - [Controls](docs/gameplay/controls.md)
 - [Combat](docs/gameplay/combat.md)
+- [Combat rules and starter skills](docs/gameplay/combat_rules.md)
 - [Currency](docs/gameplay/currency.md)
 - [Classes](docs/gameplay/classes.md)
 - [Items](docs/gameplay/items.md)

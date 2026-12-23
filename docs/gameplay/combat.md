@@ -3,6 +3,9 @@ Combat is real-time and target-based. Players make decisions by selecting
 targets, choosing skills, moving into or out of range, and coordinating with
 other players.
 
+The exact formulas, numbers and skills are in
+[Combat rules and starter skills](combat_rules.md).
+
 ## Starting combat
 
 The player selects an interactable monster and uses the attack interaction.
@@ -14,7 +17,7 @@ hostile and automatically attack players who enter their threat range.
 
 ## Skills
 
-Characters equip four skills from their class skill pool. Skills are activated
+Each class has four skills, which are always available. Skills are activated
 from a hotbar using keyboard shortcuts or mouse clicks. Skills use cooldowns
 and may use a class-specific resource.
 
@@ -22,9 +25,13 @@ Class resources support different combat identities: Rage for the Warrior,
 Mana for the Mage, Focus for the Ranger, and Spirit for the Monk. Each class
 has its own rules for generating and spending its resource.
 
-Using a skill does not automatically cancel a basic attack. Movement, changing
-targets, losing a valid target, or manually stopping combat can interrupt the
-basic attack cycle.
+Some skills are instant, some are cast, and some are charged by holding the key.
+Moving cancels a cast or charge at no cost.
+
+Using a skill does not cancel basic attacks, though a cast or charge delays the
+next one. Selecting another player, for example to heal them, does not stop
+basic attacks either. Movement, attacking another monster, losing a valid
+target, or manually stopping combat can interrupt the basic attack cycle.
 
 ## Positioning
 

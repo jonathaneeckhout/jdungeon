@@ -13,14 +13,11 @@ Progression also unlocks skills, equipment, or other choices at appropriate
 points. Level progression should not make earlier content completely
 irrelevant.
 
-## Skill builds
+## Skills
 
-Each class has a pool of skills. A character equips four skills at once, and
-can change the equipped loadout outside combat. Loadout choices are the
-primary form of character-build customization in the initial design.
-
-Respecialization should be affordable or free enough to encourage
-experimentation.
+Each class has four fixed skills in the MVP. Two are known at level 1, and the
+others unlock at levels 2 and 3. There is no loadout to choose and nothing to
+respecialize. Skill builds from a larger pool may be added after the MVP.
 
 ## Death and recovery
 

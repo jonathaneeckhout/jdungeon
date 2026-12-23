@@ -12,12 +12,12 @@ cooperate.
 
 The core gameplay loop is:
 
-1. Prepare a character and choose a four-skill loadout.
+1. Prepare a character.
 2. Travel and explore.
 3. Discover a quest, enemy, or location.
 4. Select targets and fight.
 5. Collect experience, equipment, and other rewards.
-6. Improve the character or change the loadout.
+6. Improve the character.
 7. Choose the next challenge.
 
 ## Design principles
@@ -35,7 +35,7 @@ The core gameplay loop is:
 ## Initial boundaries
 
 The initial design covers cooperative PvE, quests, NPCs, equipment, gold,
-four starting classes, four equipped skills, parties, chat, friends, and
+four starting classes, four skills per class, parties, chat, friends, and
 exploration.
 
 PvP, crafting, trading, guilds, global chat, permanent world-changing choices,

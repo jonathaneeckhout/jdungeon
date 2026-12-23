@@ -7,7 +7,9 @@ To select a target, move the mouse pointer over a selectable target and click th
 
 Clicking the left mouse button on an area without a selectable target clears the current selection.
 
-Press the unselect key to clear the current selection. By default, this is the Esc key.
+Press the unselect key to clear the current selection and stop basic attacks. By default, this is the Esc key. If a skill is being cast, charged or aimed, the first press cancels that skill instead.
+
+Selecting a player, in the world or in the party panel, does not stop basic attacks on a monster.
 
 ## Movement
 To move, point to an area without an interactable target and click the right
