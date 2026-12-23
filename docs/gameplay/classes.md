@@ -1,7 +1,7 @@
 # Classes
 Each character chooses one class. A class defines a combat identity and the
-skills available for that character's loadouts. Classes have flexible builds;
-they are not locked into mandatory tank, healer, or damage roles.
+skills available to that character. Classes have flexible play styles; they
+are not locked into mandatory tank, healer, or damage roles.
 
 ## Warrior
 The Warrior is a durable close-range fighter. Warrior skills focus on
@@ -19,14 +19,18 @@ precision, mobility, and sustained damage.
 The Monk is a mobile close-range fighter. Monk skills focus on movement,
 martial attacks, and flexible offensive or supportive utility.
 
-## Skills and loadouts
+## Skills
 
-Each class has a larger pool of available skills, but a character equips four
-skills at a time. The four equipped skills are the main form of build
-customization in the initial design.
+In the MVP, each class has four fixed skills:
 
-Players can change their equipped skills outside combat. The skill limit may
-expand in a later version, but the initial design uses four skills.
+- **Warrior:** Heavy Strike, Guard, Challenge, Cleave.
+- **Mage:** Firebolt, Frost Snare, Arcane Ward, Flame Burst.
+- **Ranger:** Aimed Shot, Roll Back, Crippling Shot, Poison Arrow.
+- **Monk:** Palm Strike, Mending Touch, Rushing Kick, Circle of Renewal.
+
+There is no loadout to choose. A larger skill pool, from which players equip
+four skills, may be added after the MVP. The details of each skill are in
+[Combat rules and starter skills](combat_rules.md).
 
 ## Class resources
 
@@ -39,6 +43,7 @@ Each class may use a resource that supports its combat identity:
 - **Ranger:** Focus, supporting precise attacks and mobility abilities.
 - **Monk:** Spirit, supporting martial techniques and utility abilities.
 
-The exact generation, maximum values, and costs are balance details. Resource
+The exact generation, maximum values, and costs are in
+[Combat rules and starter skills](combat_rules.md). Resource
 consumables can provide recovery, but should not remove the need to use each
 class's abilities and combat mechanics thoughtfully.
