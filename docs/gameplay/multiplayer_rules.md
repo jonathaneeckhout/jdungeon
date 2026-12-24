@@ -77,8 +77,9 @@ credit is rewarded every time, and there is no limit on repeats.
 
 A boss is designed for four players, so a crowd defeats it much faster. In a
 simple simulation without special abilities, twelve level 5 players needed about
-13 seconds for a boss with 3,456 health. This is an accepted risk for the MVP. If playtests show that it spoils the fight, health
-that grows with the number of players is the first change to consider.
+13 seconds for a boss with 3,456 health. This is an accepted risk for the MVP.
+If playtests show that it spoils the fight, health that grows with the number of
+players is the first change to consider.
 
 ## Parties
 
@@ -101,8 +102,8 @@ A party gives:
   player declines, is already in a party or has another invitation open.
 - **Leader:** the player who sent the first invitation. Only the leader invites
   and removes members, or passes on the lead.
-- **Leaving:** anyone can leave at any time. If the leader leaves, the member who
-  has been in the party longest takes over.
+- **Leaving:** anyone can leave at any time. If the leader leaves, the member
+  who has been in the party longest takes over.
 - **Disconnecting:** the member keeps their place for 5 minutes, greyed out in
   the panel. A disconnected leader passes the lead on at once.
 - **Ending:** the party ends when one member is left, or when the server
