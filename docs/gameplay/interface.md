@@ -1,7 +1,7 @@
 # Interface
 This document describes what the player sees on screen and how each window behaves. Keys and mouse are in [Controls](controls.md), and the login and character screens are in [Accounts and characters](accounts_and_characters.md).
 
-The rules are decided. The numbers are starting values, meant to be tuned by playtesting. Colours, art and visual style will be defined separately.
+The rules are decided. The numbers are starting values, meant to be tuned by playtesting. Colours and fonts are in [Colours](../graphics/colors.md), and the drawing style is in [Visual style](../graphics/view.md).
 
 ## Game screen
 
@@ -128,5 +128,5 @@ The screen dims, says what defeated the player, and shows a button to return to 
 
 ## Not covered yet
 
-- Sound, art style and the look of the interface.
+- Sound.
 - Languages other than English, controllers and touch screens.

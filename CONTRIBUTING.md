@@ -110,9 +110,9 @@ Templates are in [docs/templates](docs/templates). A filled-in sheet goes in
 The pull request names the maker, the source and the licence of every file. If an
 image or sound was generated, it also names the tool.
 
-Not covered yet: the visual style. Jonathan will define the colour scheme,
-dimensions and style later, so that everyone can make or generate images that fit
-together.
+Images follow the [visual style](docs/graphics/view.md), which fixes the drawing
+style, colours and dimensions. If you use an image tool, start with
+[Generating images](docs/graphics/generating_images.md). Sound is not covered yet.
 
 ## Pull requests
 
