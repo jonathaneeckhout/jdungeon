@@ -153,4 +153,8 @@ document yet.
 - [ ] Sound.
 - [ ] Hosting, backups and running costs of the server.
 - [ ] Tools for moderators, such as muting and banning.
-- [ ] Privacy notice, code of conduct and minimum age for a public server.
+- [x] Code of conduct: [Code of conduct](../CODE_OF_CONDUCT.md).
+- [ ] Privacy notice and minimum age: drafted in [Privacy notice](../PRIVACY.md).
+  The hosting and email companies still have to be filled in.
+- [ ] What the game must do to keep those promises, listed at the end of
+  [Accounts and characters](gameplay/accounts_and_characters.md).

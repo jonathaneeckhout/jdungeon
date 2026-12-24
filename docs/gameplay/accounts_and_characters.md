@@ -141,5 +141,10 @@ Browsers [pause a Godot game](https://github.com/godotengine/godot-docs/blob/4.8
 
 ## Not covered yet
 
-- The privacy notice, code of conduct and minimum age that a public server needs before it opens.
+- What the game must do to keep the promises in the [privacy notice](../../PRIVACY.md) and the [code of conduct](../../CODE_OF_CONDUCT.md):
+  - Show both when an account is created, and ask the player to confirm the minimum age.
+  - Let a player delete the whole account, not only a character.
+  - Erase old logs, deleted characters and unused accounts after the times in the privacy notice.
+  - Export everything stored about one account.
+  - Let an administrator change an offensive character name.
 - Tools for moderators. An administrator can mute a character for a set time, but how they do that is not designed. Banning has no rule yet.
