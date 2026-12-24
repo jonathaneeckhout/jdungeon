@@ -1,0 +1,70 @@
+# Server and network
+This document describes how the server keeps all players in step, and which technology the MVP uses.
+
+The rules are decided. The numbers are starting values, meant to be tuned by playtesting.
+
+The server decides everything that matters, and the player's game only asks. A changed game client can therefore not give itself gold, damage or speed.
+
+| The player's game | The server |
+| --- | --- |
+| Sends requests: walk there, attack this, use skill 2, buy 3 bread | Checks each request and carries it out or refuses with a reason |
+| Shows the world as the server last described it | Keeps positions, health, cooldowns, loot, quests, gold and chat |
+| Starts walking at once, without waiting for the answer | Has the final word on every position |
+| Never knows the marble bag or a monster's next choice | Rolls all chances |
+
+## Timing
+
+These are starting values, not yet tested.
+
+| Rule | Value |
+| --- | --- |
+| Server steps | 20 per second. "At the same moment" in the combat rules means in the same step. |
+| Position updates to players | 10 per second |
+| Health, effects, skills and loot | Sent in the step where they change |
+| Other players and monsters | Shown about 0.2 seconds in the past, so they move smoothly |
+| What a player is told about | Everything within 25 metres, dropped again beyond 30. The corner of the screen is 17.2 metres away. |
+| Party members farther away | Position, health and resource once per second |
+| Target size | 100 players online, 40 of them in view of each other |
+
+## Hiding the delay
+
+The game should feel right with a delay of up to 150 milliseconds and stay playable up to 300. The rules for range, pressing early and charge skills add small margins to the combat rules.
+
+- **Walking:** if the player's game and the server disagree by less than 0.5 metres, the character slides to the right place. Beyond 2 metres it jumps. In between, it slides faster.
+- **Skills:** the button reacts at once, but damage, cost and cooldown appear when the server confirms. A refused skill costs nothing.
+- **Range:** the server accepts a skill or attack up to 0.5 metres beyond its range, because the player sees monsters slightly late.
+- **Pressing early:** a skill pressed in the last 0.3 seconds of the 1-second wait, or of its own cooldown, is used as soon as it can be.
+- **Charge skills:** the player's game reports how long the key was held. The server accepts this if it is within 0.2 seconds of its own measurement, and otherwise uses its own.
+- **Two requests at once:** the server handles requests in the order they arrive. If two players accept the last place in a party, the second is told that the party is full.
+
+## Limits against abuse
+
+- Requests beyond 30 per second from one player are ignored. A player who keeps flooding the server is disconnected.
+- The server writes a log of gold, item and level changes with the reason for each, so mistakes and cheating can be traced. It does not log passwords.
+
+## Technology
+
+| Part | Choice | Why |
+| --- | --- | --- |
+| Engine | Godot 4.8, [released on 10 December 2026](https://godotengine.org/download/archive/4.8-stable/) | Current stable version, and contributors know Godot |
+| Language | GDScript | Godot 4 projects in C# [cannot be exported to the web](https://github.com/godotengine/godot-docs/blob/4.8/tutorials/export/exporting_for_web.rst) |
+| Players use | Mainly the browser, also Windows and Linux | A link is the easiest way in. Everything must work in the browser first. |
+| Browsers | Current desktop versions of Chrome, Edge and Firefox. Safari as far as it works. | Godot warns about problems with Safari's graphics support |
+| Drawing | Godot's Compatibility renderer, exported without threads | The other renderers do not work in browsers, and without threads the game runs on more websites |
+| Connection | Encrypted WebSocket for everyone | Browsers cannot use Godot's low-level networking, and one method is simpler than two |
+| Server | One Godot program without graphics, for login and all MVP maps | Contributors start one server, not three programs |
+| Database | SQLite, one file | Nothing to install, and enough for one server |
+
+- **Download size:** at most 40 MB before the player can log in, which takes about 16 seconds at 20 megabits per second. A bar shows the progress. The limit is a guess, to be checked with the first build.
+- **Server add-ons:** Godot has neither SQLite nor Argon2id password hashing built in, so the server needs an add-on for each. They belong only in the server, because add-ons of that kind make a browser build harder to host.
+- **Room to grow:** only one part of the server code talks to the database, so that PostgreSQL can replace SQLite later.
+
+## How to tell it is built correctly
+
+- [ ] A changed client that asks for a skill during its cooldown, at twice the range or without resource is refused.
+- [ ] With 150 milliseconds of added delay, all four classes can finish the first journey.
+- [ ] All tests in the design documents pass in Chrome and in Firefox, not only in the desktop version.
+
+## Not covered yet
+
+- How the server is hosted, backed up and paid for.
