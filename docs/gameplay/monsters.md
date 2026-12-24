@@ -19,6 +19,8 @@ The MVP has six normal monsters, two strong ones and one boss. Health, attack an
 
 The first drop listed always falls, and food falls half the time. Gold comes on top, and each player with credit rolls their own. Credit is defined in [Multiplayer rules](multiplayer_rules.md#credit-for-a-fight).
 
+The strong monsters and the boss can also drop equipment. Old Gorse and Old Splinter have a 25% chance of a cap or vest, and Grudgewood has a 25% chance of the Rootbound weapon for the player's class. The details are in [Item and gold rules](item_rules.md).
+
 ## Abilities
 
 - **Root Snag:** every fourth attack also roots its target for 2 seconds.
