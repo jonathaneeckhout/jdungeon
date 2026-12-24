@@ -22,6 +22,12 @@ The gameplay design is documented in [docs/gameplay](docs/gameplay):
 - [Stats](docs/gameplay/stats.md)
 - [Targets](docs/gameplay/targets.md)
 
+## Contributing
+
+- [How to contribute](CONTRIBUTING.md)
+- [Content templates](docs/templates)
+- [MVP success criteria](docs/mvp_success.md)
+- [Acceptance tests](docs/acceptance_tests.md)
 
 ## License
 
