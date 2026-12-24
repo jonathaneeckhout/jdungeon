@@ -2,7 +2,8 @@
 
 JDungeon is made by players for players. This guide explains how an idea becomes
 part of the game, who decides, and what a contribution should look like. It
-applies to everyone, and to every agent working for someone.
+applies to everyone, and to every agent working for someone. The
+[code of conduct](CODE_OF_CONDUCT.md) applies everywhere in the project.
 
 ## AI and creativity
 

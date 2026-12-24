@@ -35,9 +35,15 @@ documented in [docs/gameplay](docs/gameplay):
 ## Contributing
 
 - [How to contribute](CONTRIBUTING.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
 - [Content templates](docs/templates)
 - [MVP success criteria](docs/mvp_success.md)
 - [Acceptance tests](docs/acceptance_tests.md)
+
+## Privacy
+
+The [privacy notice](PRIVACY.md) says what the official game server stores about
+players. It is a draft until that server opens.
 
 ## License
 
