@@ -1,7 +1,7 @@
 # Credits for the example pictures
-The pictures in this folder are put together from the art of the first version of JDungeon, on the `main` branch.
+The pictures in this folder are put together from the art of the first version of JDungeon, on the [`old-game`](https://github.com/jonathaneeckhout/jdungeon/tree/old-game) branch.
 
-**Figures, monsters, weapons and items** were made for JDungeon by Swaptrap, Velgatheobserver and HobbyistGuy, under the BSD 2-Clause License. The licence files are next to the originals in `assets/images`.
+**Figures, monsters, weapons and items** were made for JDungeon by Swaptrap, Velgatheobserver and HobbyistGuy, under the BSD 2-Clause License. The licence files are next to the originals in [`assets/images`](https://github.com/jonathaneeckhout/jdungeon/tree/old-game/assets/images).
 
 **Ground, trees, plants and tents** come from the tilesets in `assets/images/tileset`, which have no licence file there. By file name and content, they match these Liberated Pixel Cup (LPC) collections on OpenGameArt:
 
