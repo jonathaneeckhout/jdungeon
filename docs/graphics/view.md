@@ -33,7 +33,7 @@ The game shows 64 pixels per metre on its 1920 × 1080 canvas, as described in [
 | Subject | Height | In the file |
 | --- | --- | --- |
 | Person | 1.8 m, without a hat | 230 px |
-| Bush | 0.9 m | 115 px |
+| Bush | 0.7 m | 90 px |
 | Rootstone | 1.8 m | 230 px |
 | Pine | 2.7 m | 346 px |
 | Leaf tree | 3.5 m | 448 px |
