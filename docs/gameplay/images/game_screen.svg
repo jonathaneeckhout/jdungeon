@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 448" role="img" aria-label="Layout of the game screen" font-family="sans-serif" font-size="11.5">
+<rect width="760" height="448" fill="#ffffff"/>
+<rect x="24" y="16" width="712" height="400" rx="4" fill="#ededea" stroke="#8a8a80" stroke-width="1.25"/>
+<circle cx="380" cy="216" r="166" fill="#d4deea" stroke="#2a78d6" stroke-width="2"/>
+<circle cx="380" cy="216" r="6" fill="#2a78d6"/>
+<text x="380" y="240" fill="#1a1a18" text-anchor="middle">Your character</text>
+<text x="380" y="90" fill="#1a1a18" text-anchor="middle">7 m, the longest skill range</text>
+<rect x="30" y="22" width="132" height="40" rx="4" fill="#ffffff" stroke="#8a8a80" stroke-width="1.25"/>
+<text x="38" y="39" fill="#1a1a18" font-weight="600">You</text>
+<text x="38" y="55" fill="#5c5c56">health, resource</text>
+<rect x="30" y="70" width="132" height="84" rx="4" fill="#ffffff" stroke="#8a8a80" stroke-width="1.25"/>
+<text x="38" y="88" fill="#1a1a18" font-weight="600">Party</text>
+<text x="38" y="104" fill="#5c5c56">up to 3 others</text>
+<rect x="306" y="20" width="148" height="26" rx="4" fill="#ffffff" stroke="#8a8a80" stroke-width="1.25"/>
+<text x="380" y="37" fill="#1a1a18" font-weight="600" text-anchor="middle">Selected target</text>
+<rect x="598" y="22" width="132" height="84" rx="4" fill="#ffffff" stroke="#8a8a80" stroke-width="1.25"/>
+<text x="606" y="39" fill="#1a1a18" font-weight="600">Tracked quests</text>
+<text x="606" y="55" fill="#5c5c56">up to 3</text>
+<rect x="30" y="312" width="178" height="98" rx="4" fill="#ffffff" stroke="#8a8a80" stroke-width="1.25"/>
+<text x="38" y="330" fill="#1a1a18" font-weight="600">Chat</text>
+<text x="38" y="400" fill="#5c5c56">Enter to type</text>
+<rect x="306" y="366" width="148" height="10" rx="4" fill="#ffffff" stroke="#8a8a80" stroke-width="1.25"/>
+<text x="380" y="360" fill="#1a1a18" text-anchor="middle">Cast or charge bar</text>
+<rect x="269" y="386" width="108" height="24" rx="4" fill="#ffffff" stroke="#8a8a80" stroke-width="1.25"/>
+<rect x="383" y="386" width="108" height="24" rx="4" fill="#ffffff" stroke="#8a8a80" stroke-width="1.25"/>
+<text x="323" y="402" fill="#1a1a18" font-weight="600" text-anchor="middle">Skills 1 to 4</text>
+<text x="437" y="402" fill="#1a1a18" font-weight="600" text-anchor="middle">Items 5 to 8</text>
+<rect x="610" y="386" width="120" height="24" rx="4" fill="#ffffff" stroke="#8a8a80" stroke-width="1.25"/>
+<text x="670" y="402" fill="#1a1a18" font-weight="600" text-anchor="middle">Window buttons</text>
+<text x="24" y="436" fill="#5c5c56">The frame is the player's whole view: 30 m wide and 16.9 m high, drawn to scale.</text>
+</svg>
