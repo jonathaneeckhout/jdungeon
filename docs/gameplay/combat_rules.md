@@ -324,7 +324,8 @@ A small script that plays these rules with simple, fixed skill choices gave thes
 - **The boss of the MVP,** with its own abilities and 24 × health, is simulated in [Monsters](monsters.md).
 - **Not covered:** movement, including casts cancelled by moving, potions, groups of monsters, Frost Snare, and the skills listed for after the MVP.
 
-## Not covered yet
+## Related rules
 
-- Equipment stats other than weapon damage.
-- Experience and levelling speed.
+- Equipment stats are in [Item and gold rules](item_rules.md).
+- Experience and levelling are in [Progression rules](progression_rules.md).
+- Monster and boss abilities are in [Monsters](monsters.md).

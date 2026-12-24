@@ -56,7 +56,7 @@ The story: lumberjacks cut too deep into the old forest, and it woke up. The ani
 - **Level** is a suggestion, not a requirement. The "available after" column is the only lock.
 - **Group quests** can be accepted alone, but the log says how many players are recommended.
 - **After the last quest,** Hale says the roots have stopped, for now. Grudgewood still returns every 10 minutes, because quests never change the shared world.
-- **Experience:** each quest gives 50 × its level. With the required fights, quests 1 to 4 and the milk quest give a solo player 1,336 of the 1,500 experience needed for level 5. About 11 extra monsters are enough for the rest.
+- **Experience:** each quest gives 50 × its level, as described in [Progression rules](progression_rules.md). With the required fights, quests 1 to 4 and the milk quest give a solo player 1,336 of the 1,500 experience needed for level 5. About 11 extra monsters are enough for the rest.
 
 Escort quests are not part of the MVP.
 
