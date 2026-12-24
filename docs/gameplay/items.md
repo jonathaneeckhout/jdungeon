@@ -1,6 +1,9 @@
 # Items
 Items support character progression and exploration.
 
+The exact items, prices and inventory rules are in
+[Item and gold rules](item_rules.md).
+
 ## Inventory
 
 Players have a finite, slot-based inventory. Items of the same type can stack,
@@ -11,9 +14,9 @@ The initial design does not use weight-based carrying capacity.
 
 ## Equipment
 
-Equipment uses a small, clearly defined set of functional equipment slots.
-Equipment primarily improves understandable character statistics. Selected
-items may support alternative skill builds or modify an ability.
+Equipment uses four slots for now: weapon, head, body and charm. It improves
+understandable character statistics. Items that support alternative skill builds
+or modify an ability may be added after the MVP.
 
 Equipment should have clear identities and a small set of predictable
 statistics. Randomized affixes and complex set bonuses are not required for
@@ -62,10 +65,12 @@ play.
 
 Monsters and quests provide equipment and other rewards. Loot should not create
 competition between players for basic progression. Players who meaningfully
-participate in an encounter receive individual progression credit. When an
-encounter creates physical drops, the player who contributed the most damage
-may receive temporary pickup priority. This priority must not prevent other
-contributors from receiving their progression rewards.
+participate in an encounter receive individual progression credit.
+
+Loot is personal. Every player with at least 5% credit for a monster gets their
+own drops, which nobody else can see or take. Each drop is a plain percentage
+chance, rolled separately for each player. The loot rules will be reworked after
+the MVP.
 
 Trader NPCs provide an alternative source of equipment, consumables, and other
 defined items. Players can buy these items with gold and sell unwanted loot to
