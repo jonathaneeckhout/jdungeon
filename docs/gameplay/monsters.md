@@ -33,7 +33,7 @@ Every wind-up marks the area it will hit on the ground. Two seconds is enough to
 
 ## Artwork
 
-The visual style is not defined yet. Until it is, these pictures from the old game can serve as placeholders. They are in `assets/images/enemies` on the `main` branch, under the BSD 2-Clause License.
+What each monster looks like is in [Monsters: looks](../graphics/monsters.md). Until new art is made, these pictures from the old game can serve as placeholders. They are in `assets/images/enemies` on the `main` branch, under the BSD 2-Clause License.
 
 | Monster | Folder |
 | --- | --- |

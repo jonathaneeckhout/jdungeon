@@ -144,10 +144,12 @@ These were missing from the first version of the gameplay documents.
 
 ## Still to define
 
-These topics were not on the original list, and no document covers them yet.
+These topics were not on the original list. The ones without a tick have no
+document yet.
 
-- [ ] Visual style: colour scheme, dimensions and style, so that people can
-  contribute and generate images that fit together.
+- [x] Visual style: colour scheme, dimensions and style, so that people can
+  contribute and generate images that fit together. Documented in
+  [Visual style](graphics/view.md).
 - [ ] Sound.
 - [ ] Hosting, backups and running costs of the server.
 - [ ] Tools for moderators, such as muting and banning.
