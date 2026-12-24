@@ -156,9 +156,11 @@ A normal monster has 120 health, 8 attack and 50 defense at level 1. Attack is a
 | --- | --- | --- | --- |
 | Normal | × 1 | × 1 | One player |
 | Strong | × 6 | × 2 | Two or three players |
-| Boss | × 12 | × 2.5 | Four players |
+| Boss | × 24 | × 2.5 | Four players |
 
-Monsters attack every 2 seconds from 1.5 metres. Their first attack comes 1 second after they reach their first target. They wander at 2 metres per second and chase at 4, slightly slower than a player. A boss also needs its own abilities, which are not designed yet.
+Monsters attack every 2 seconds from 1.5 metres. Their first attack comes 1 second after they reach their first target. They wander at 2 metres per second and chase at 4, slightly slower than a player. Each monster of the MVP, with its abilities, is in [Monsters](monsters.md).
+
+Some abilities have a **wind-up**: the monster marks the area it will hit, waits, and then hits everyone still inside. The marked area does not move, and the monster makes no basic attacks during the wind-up.
 
 ### How a fight starts
 
@@ -185,9 +187,15 @@ Just before each attack, the monster chooses its target:
 
 A player leaves the list when defeated, disconnected, or more than 15 metres from the monster.
 
+### Changing maps
+
+A player cannot change maps while in combat. After arriving, they cannot be attacked for 3 seconds or until they act.
+
 ### Giving up and coming back
 
-A monster gives up when its list is empty or it is more than 15 metres from its spawn point. It then walks back, cannot be harmed on the way, and returns to full health. After a defeat, normal monsters respawn in 30 seconds, strong ones in 2 minutes and bosses in 10 minutes.
+A monster gives up when its list is empty or it is more than 15 metres from its spawn point. It then walks back, cannot be harmed on the way, and returns to full health. After a defeat, normal monsters respawn in 30 seconds, strong ones in 2 minutes and bosses in 10 minutes. A monster does not respawn while a player is within 4 metres of its spawn point. Monsters placed as a group start these timers only when the whole group is defeated or has given up.
+
+Who is rewarded for a defeat is described in [Multiplayer rules](multiplayer_rules.md#credit-for-a-fight).
 
 ## Starter skills
 
@@ -201,8 +209,8 @@ In the MVP each class has exactly four skills, and all four are always on the ho
 | --- | --- | --- | --- | --- | --- | --- |
 | Heavy Strike | 1 | Charge, up to 1.5 s | Enemy, 1.5 m | 20 | 4 s | 1.0 to 2.0 × damage |
 | Guard | 1 | Instant | Self | 20 | 12 s | Take 40% less damage for 4 s |
-| Challenge | 2 | Instant | Enemy, 7 m | 0 | 10 s | Your threat rises to match the highest on its list. It attacks you for 4 s, bosses included. |
-| Cleave | 3 | Instant | Around the caster, 2 m | 25 | 6 s | 0.9 × damage to each monster |
+| Cleave | 2 | Instant | Around the caster, 2 m | 25 | 6 s | 0.9 × damage to each monster |
+| Challenge | 3 | Instant | Enemy, 7 m | 0 | 10 s | Your threat rises to match the highest on its list. It attacks you for 4 s, bosses included. |
 
 ### Mage
 
@@ -312,11 +320,12 @@ A small script that plays these rules with simple, fixed skill choices gave thes
 
 - **Solo, level 1:** over 4,000 fights per class with random rolls, every class always beat a normal monster. The Monk finished in 6 to 8 seconds in 91% of fights, and the other classes in at least 96%. The rest were faster. The median health lost was 17% for the Warrior, 21% for the Monk, 28% for the Mage and 31% for the Ranger.
 - **Three players without a Warrior against the strong boar, level 3:** they won all 4,000 fights, and everyone survived in more than 99% of them.
-- **Boss with Gore, level 3:** over 1,500 fights each, five of six parties of four always won. Two Mages with two Rangers won 98%. The one party of three tried won 4% to 35%, depending on how the Monk spent Spirit, and the one pair never won. Winning parties of four took about 20 to 34 seconds.
+- **Boss with Gore, level 3, with an earlier value of 12 × health:** over 1,500 fights each, five of six parties of four always won. Two Mages with two Rangers won 98%. The one party of three tried won 4% to 35%, depending on how the Monk spent Spirit, and the one pair never won. Winning parties of four took about 20 to 34 seconds.
+- **The boss of the MVP,** with its own abilities and 24 × health, is simulated in [Monsters](monsters.md).
 - **Not covered:** movement, including casts cancelled by moving, potions, groups of monsters, Frost Snare, and the skills listed for after the MVP.
 
-## Not covered yet
+## Related rules
 
-- Boss abilities.
-- Equipment stats other than weapon damage.
-- Experience and levelling speed.
+- Equipment stats are in [Item and gold rules](item_rules.md).
+- Experience and levelling are in [Progression rules](progression_rules.md).
+- Monster and boss abilities are in [Monsters](monsters.md).

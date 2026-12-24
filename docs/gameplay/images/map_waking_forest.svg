@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" role="img" aria-label="Waking Forest" font-family="sans-serif">
+<rect width="760" height="560" fill="#ffffff"/>
+<text x="24" y="28" font-size="15" text-anchor="start" fill="#1a1a19" font-weight="600">Waking Forest</text>
+<text x="24" y="50" font-size="11.5" text-anchor="start" fill="#5c5c58">North is to the right, east is down</text>
+<rect x="210" y="120" width="120" height="360" rx="8" fill="#ececea" stroke="#8a8a84" stroke-width="1.25"/>
+<text x="270.0" y="150" font-size="13" text-anchor="middle" fill="#1a1a19" font-weight="600">Bramble Rise</text>
+<text x="270.0" y="168" font-size="11.5" text-anchor="middle" fill="#1a1a19">12 bushlings</text>
+<text x="270.0" y="186" font-size="11.5" text-anchor="middle" fill="#5c5c58">level 3</text>
+<rect x="370" y="100" width="160" height="160" rx="8" fill="#ececea" stroke="#8a8a84" stroke-width="1.25"/>
+<text x="450.0" y="130" font-size="13" text-anchor="middle" fill="#1a1a19" font-weight="600">The Cut</text>
+<text x="450.0" y="148" font-size="11.5" text-anchor="middle" fill="#1a1a19">10 stumplings</text>
+<text x="450.0" y="166" font-size="11.5" text-anchor="middle" fill="#5c5c58">level 3</text>
+<rect x="370" y="340" width="160" height="160" rx="8" fill="#ececea" stroke="#8a8a84" stroke-width="1.25"/>
+<text x="450.0" y="370" font-size="13" text-anchor="middle" fill="#1a1a19" font-weight="600">Mould Dell</text>
+<text x="450.0" y="388" font-size="11.5" text-anchor="middle" fill="#1a1a19">8 molded lumberjacks</text>
+<text x="450.0" y="406" font-size="11.5" text-anchor="middle" fill="#1a1a19">8 cap hounds</text>
+<text x="450.0" y="424" font-size="11.5" text-anchor="middle" fill="#5c5c58">level 4</text>
+<rect x="550" y="120" width="100" height="120" rx="8" fill="#ececea" stroke="#8a8a84" stroke-width="1.25"/>
+<text x="600" y="112" font-size="13" text-anchor="middle" fill="#1a1a19" font-weight="600">Splinter Hollow</text>
+<text x="600" y="176" font-size="11.5" text-anchor="middle" fill="#1a1a19">Old Splinter</text>
+<text x="600" y="193" font-size="11.5" text-anchor="middle" fill="#5c5c58">level 4, strong</text>
+<path d="M30 300H70M150 300H530L603 362" fill="none" stroke="#2a78d6" stroke-width="1.25" stroke-dasharray="4 4"/>
+<circle cx="650" cy="400" r="60" fill="#d03b3b" fill-opacity="0.12" stroke="#d03b3b" stroke-width="2"/>
+<text x="650" y="398" font-size="13" text-anchor="middle" fill="#1a1a19" font-weight="600">Grudgewood</text>
+<text x="650" y="416" font-size="11.5" text-anchor="middle" fill="#1a1a19">level 5, boss</text>
+<text x="650" y="480" font-size="13" text-anchor="middle" fill="#1a1a19" font-weight="600">Grudge Clearing</text>
+<rect x="70" y="260" width="80" height="80" rx="8" fill="#2a78d6" fill-opacity="0.12" stroke="#2a78d6" stroke-width="2"/>
+<text x="110" y="250" font-size="13" text-anchor="middle" fill="#1a1a19" font-weight="600">Forest Camp</text>
+<circle cx="110" cy="300" r="6" fill="#2a78d6"/>
+<text x="110" y="322" font-size="11.5" text-anchor="middle" fill="#1a1a19">Rootstone</text>
+<text x="24" y="362" font-size="11.5" text-anchor="start" fill="#5c5c58">From the Split Stump</text>
+<text x="352" y="292" font-size="11.5" text-anchor="middle" fill="#5c5c58">track</text>
+<path d="M30 525H110M30 520V530M110 520V530" fill="none" stroke="#8a8a84" stroke-width="1.25"/>
+<text x="120" y="529" font-size="11.5" text-anchor="start" fill="#5c5c58">20 m, about 4 seconds on foot</text>
+</svg>
