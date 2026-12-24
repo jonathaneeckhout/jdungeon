@@ -39,5 +39,9 @@ four starting classes, four skills per class, parties, chat, friends, and
 exploration.
 
 PvP, crafting, trading, guilds, global chat, permanent world-changing choices,
-and advanced world scaling are future extensions. Exact MVP content and
-quantities are intentionally defined separately.
+and advanced world scaling are future extensions.
+
+The exact MVP content and quantities are in [World](world.md),
+[Monsters](monsters.md), [Quests](quests.md) and
+[Item and gold rules](item_rules.md). What is decided and what is still open is
+tracked in the [MVP to-do list](../mvp_todo.md).

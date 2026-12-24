@@ -1,10 +1,12 @@
 # MVP To-Do
-This document tracks the design decisions still needed before the MVP can be
-considered fully defined. Check items off as they are resolved and documented.
+This document tracks the design decisions needed before the MVP can be
+considered fully defined. Every item on the original list is now decided and
+documented. The numbers are starting values that still need playtesting.
 
-## Recommended next step
+## Player journey
 
-Define one complete player journey and use it as the backbone of the MVP:
+The backbone of the MVP is one complete player journey, documented in
+[First player journey](gameplay/first_player_journey.md):
 
 > Create character → enter town → accept quest → travel to zone → fight
 > enemies → collect loot → sell loot → buy consumables → complete quest →
@@ -12,26 +14,33 @@ Define one complete player journey and use it as the backbone of the MVP:
 
 ## MVP success criteria
 
-- [ ] Define what a player must be able to do from login to logout.
-- [ ] Define what proves the MVP is playable and fun.
+Documented in [MVP success criteria](mvp_success.md).
+
+- [x] Define what a player must be able to do from login to logout.
+- [x] Define what proves the MVP is playable and fun.
 
 ## World structure
 
-- [ ] Starting town.
-- [ ] Starting zones.
-- [ ] Travel rules between areas.
-- [ ] Safe areas.
-- [ ] Enemy zones.
-- [ ] Respawn locations.
+Documented in [World](gameplay/world.md).
+
+- [x] Starting town.
+- [x] Starting zones.
+- [x] Travel rules between areas.
+- [x] Safe areas.
+- [x] Enemy zones.
+- [x] Respawn locations.
 
 ## Content scope
 
-- [x] Number of classes and skills per class.
-- [ ] Number of enemies and bosses.
-- [ ] Number of NPCs (ambient, quest givers, traders).
-- [ ] Number of quests and quest chains.
-- [ ] Equipment and consumables list.
-- [ ] Required maps or zones.
+- [x] Number of classes and skills per class:
+  [Combat rules and starter skills](gameplay/combat_rules.md).
+- [x] Number of enemies and bosses: [Monsters](gameplay/monsters.md).
+- [x] Number of NPCs (ambient, quest givers, traders):
+  [NPCs](gameplay/npcs.md).
+- [x] Number of quests and quest chains: [Quests](gameplay/quests.md).
+- [x] Equipment and consumables list:
+  [Item and gold rules](gameplay/item_rules.md).
+- [x] Required maps or zones: [World](gameplay/world.md).
 
 ## Combat rules
 
@@ -47,68 +56,99 @@ Documented in [Combat rules and starter skills](gameplay/combat_rules.md).
 
 ## Character lifecycle
 
-- [ ] Account creation and login.
-- [ ] Character creation.
-- [ ] Class selection.
-- [ ] Level limit.
-- [ ] Save and load behavior.
-- [ ] Logout and disconnect handling.
+Documented in
+[Accounts and characters](gameplay/accounts_and_characters.md), and the level
+limit in [Progression rules](gameplay/progression_rules.md).
+
+- [x] Account creation and login.
+- [x] Character creation.
+- [x] Class selection.
+- [x] Level limit.
+- [x] Save and load behavior.
+- [x] Logout and disconnect handling.
 
 ## Progression details
 
-- [ ] Experience curve.
-- [ ] Level-up rewards.
+Documented in [Progression rules](gameplay/progression_rules.md), and equipment
+in [Item and gold rules](gameplay/item_rules.md).
+
+- [x] Experience curve.
+- [x] Level-up rewards.
 - [x] Skill unlock rules.
-- [ ] Equipment requirements.
-- [ ] Death and respawn implementation.
+- [x] Equipment requirements.
+- [x] Death and respawn implementation.
 
 ## Economy
 
-- [ ] Gold sources and sinks.
-- [ ] Item buy and sell prices.
-- [ ] Consumable availability.
-- [ ] Inventory size and stack limits.
-- [ ] Trader behavior.
+Documented in [Item and gold rules](gameplay/item_rules.md).
+
+- [x] Gold sources and sinks.
+- [x] Item buy and sell prices.
+- [x] Consumable availability.
+- [x] Inventory size and stack limits.
+- [x] Trader behavior.
 
 ## Multiplayer rules
 
-- [ ] Party creation and invitations.
-- [ ] Party range.
-- [ ] Shared quest progress.
-- [ ] Experience eligibility.
-- [ ] Encounter contribution rules.
-- [ ] Chat behavior (local, party, private).
-- [ ] Friends list behavior.
+Documented in [Multiplayer rules](gameplay/multiplayer_rules.md).
+
+- [x] Party creation and invitations.
+- [x] Party range.
+- [x] Shared quest progress.
+- [x] Experience eligibility.
+- [x] Encounter contribution rules.
+- [x] Chat behavior (local, party, private).
+- [x] Friends list behavior.
 
 ## Player interfaces
 
-- [ ] Login and character screens.
-- [ ] HUD.
-- [ ] Hotbar.
-- [ ] Inventory.
-- [ ] Equipment screen.
-- [ ] Quest log.
-- [ ] Map.
-- [ ] Party panel.
-- [ ] Chat panel.
-- [ ] NPC shop interface.
+Documented in [Interface](gameplay/interface.md), and the login and character
+screens in [Accounts and characters](gameplay/accounts_and_characters.md).
+
+- [x] Login and character screens.
+- [x] HUD.
+- [x] Hotbar.
+- [x] Inventory.
+- [x] Equipment screen.
+- [x] Quest log.
+- [x] Map.
+- [x] Party panel.
+- [x] Chat panel.
+- [x] NPC shop interface.
 
 ## Community and project rules
 
-- [ ] How contributors propose features.
-- [ ] Who approves design changes.
-- [ ] Coding and documentation standards.
-- [ ] How gameplay changes are tested.
-- [ ] How design documents stay synchronized with implementation.
+Documented in [Contributing](../CONTRIBUTING.md) and
+[Acceptance tests](acceptance_tests.md).
+
+- [x] How contributors propose features.
+- [x] Who approves design changes.
+- [x] Coding and documentation standards.
+- [x] How gameplay changes are tested.
+- [x] How design documents stay synchronized with implementation.
 
 ## Documentation gaps
 
-The current gameplay documents establish direction but intentionally do not
-define:
+These were missing from the first version of the gameplay documents.
 
-- [ ] Exact numbers.
-- [ ] MVP content.
-- [ ] Map and zone boundaries.
-- [ ] Detailed UI behavior.
-- [ ] Technical multiplayer behavior.
-- [ ] Acceptance tests.
+- [x] Exact numbers, as starting values, in the rules pages linked above.
+- [x] MVP content: [Monsters](gameplay/monsters.md),
+  [Quests](gameplay/quests.md) and [Item and gold rules](gameplay/item_rules.md).
+- [x] Map and zone boundaries: [World](gameplay/world.md).
+- [x] Detailed UI behavior: [Interface](gameplay/interface.md) and
+  [Controls](gameplay/controls.md).
+- [x] Technical multiplayer behavior:
+  [Server and network](technical/server_and_network.md).
+- [x] Acceptance tests: [Acceptance tests](acceptance_tests.md), and the
+  checks at the end of the rules pages.
+
+## Still to define
+
+These topics were not on the original list, and no document covers them yet.
+
+- [ ] Visual style: colour scheme, dimensions and style, so that people can
+  contribute and generate images that fit together.
+- [ ] Sound.
+- [ ] Hosting, backups and running costs of the server.
+- [ ] Tools for moderators, such as muting and banning.
+- [ ] Privacy notice, code of conduct and minimum age for a public server.
