@@ -36,7 +36,7 @@ The last 164 are about 11 more monsters along the way. A player who also does th
 
 - **Monsters** give 8 + 2 × their level. Strong monsters give 4 times that and bosses 10 times.
 - **Quests** give 50 × their level, once per character. The boss quest is level 5, where experience no longer counts, so it gives other rewards.
-- **Sharing:** the table shows what each eligible player gets. A player is eligible with at least 5% credit for the monster, in a party or not.
+- **Sharing:** the table shows what each eligible player gets. [Multiplayer rules](multiplayer_rules.md#credit-for-a-fight) decides who is eligible.
 - **Weaker monsters** give 20% less for each level they are below the player, and never less than 20%. Round to the nearest whole number.
 - **Stronger monsters** count as at most 2 levels above the player. A level 1 player in a boss fight gets 140 experience instead of 180.
 - **Carrying over:** experience beyond a level counts towards the next, and one reward can give several levels.

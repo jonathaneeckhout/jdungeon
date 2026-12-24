@@ -64,13 +64,9 @@ play.
 ## Loot
 
 Monsters and quests provide equipment and other rewards. Loot should not create
-competition between players for basic progression. Players who meaningfully
-participate in an encounter receive individual progression credit.
-
-Loot is personal. Every player with at least 5% credit for a monster gets their
-own drops, which nobody else can see or take. Each drop is a plain percentage
-chance, rolled separately for each player. The loot rules will be reworked after
-the MVP.
+competition between players for basic progression. Every player who contributes
+enough to a fight gets their own drops, which nobody else can see or take. The
+exact rules are in [Multiplayer rules](multiplayer_rules.md#loot).
 
 Trader NPCs provide an alternative source of equipment, consumables, and other
 defined items. Players can buy these items with gold and sell unwanted loot to

@@ -7,10 +7,15 @@ The exact experience, rewards and respawn rules are in
 
 ## Levels
 
-Players gain experience from combat and quests. Everyone with at least 5% credit
-for a monster receives its full experience, in a party or not. Healing and
-shields count as credit, so support-oriented builds are not forced to compete
-for damage. The level limit in the MVP is 5.
+Players gain experience from combat and quests. Everyone who
+contributes enough to a fight receives its full experience, in a party or not.
+Healing and shields count, so support-oriented builds are not forced to compete
+for damage. The exact rule is in
+[Multiplayer rules](multiplayer_rules.md#credit-for-a-fight).
+
+The level limit in the MVP is 5. Monsters below the player's level give less
+experience, as described in
+[Progression rules](progression_rules.md#levels-and-experience).
 
 Levels provide predictable power growth through automatic core-stat increases.
 Progression also unlocks skills, equipment, or other choices at appropriate
