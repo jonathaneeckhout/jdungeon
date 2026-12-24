@@ -38,7 +38,7 @@ disagreeing about a design are not violations.
 
 ## Reporting a problem
 
-Email [info@jdungeon.org](mailto:info@jdungeon.org). Please do not open a public
+Email **[to fill in: contact address]**. Please do not open a public
 issue about a person. Say what happened, where, when, and which character or
 account was involved.
 

@@ -14,7 +14,7 @@ someone else runs, that person is responsible for your data there.
 
 Jonathan Eeckhout, Belgium, who runs JDungeon as a free open-source project. For
 any question or request about your data, email
-[info@jdungeon.org](mailto:info@jdungeon.org).
+**[to fill in: contact address]**.
 
 ## Minimum age
 
