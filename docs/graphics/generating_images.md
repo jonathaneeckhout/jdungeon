@@ -3,28 +3,24 @@ Images made with AI are welcome under the rules in [Contributing](../../CONTRIBU
 
 ## Steps
 
-1. Give the tool the [example picture](images/style_example.jpg) and the [size chart](images/sizes.png) as style references, if it accepts pictures.
-2. Use the prompt below and fill in the parts between brackets from the subject's page.
-3. Pick one result and correct it by hand: outline, light, colours, hands, eyes and weapons.
+1. Give the tool the [forest scene](images/example_waking_forest.png) and the [size chart](images/sizes.png) as style references, if it accepts pictures.
+2. Use a prompt below and fill in the parts between brackets from the subject's page.
+3. Pick one result and correct it by hand: ink lines, colours, hands, eyes and weapons.
 4. Remove the background, scale it to its size in metres × 128, and go through the [check list](view.md#check-before-you-submit).
 5. In the pull request, name the tool and say what you changed by hand.
 
-## Prompt
+## Prompt for a figure
 
-> 2D game character, inked cartoon style. [Subject and what it is known by]. Full body, seen from the side, facing right, standing upright. Thick, even, dark purple-brown outline. Flat colours with one hard-edged shadow on the lower right, light from the upper left. Round, chunky shapes and few details. Main colours: [hex codes]. Plain white background, no ground, no shadow under the feet, no text.
+> 2D game character in the style of a hand-inked European comic for adults. [Subject and what it is known by]. Full body, standing, seen from the side and turned slightly to the viewer, facing left. Thin, slightly uneven black ink outline with finer lines for folds and material. Flat muted colours with one darker shadow tone. Believable adult proportions, four heads tall, small eyes, dry and slightly grim expression. Main colours: [hex codes]. Plain white background, no ground, no shadow under the feet, no text.
 
-For a person, add: "Three heads tall, large head, big hands, small dot eyes."
+For a monster, leave out "adult proportions, four heads tall".
 
-Leave out: gradients, textures, realistic lighting, thin sketchy lines, blood, logos, and the names of living artists or other games.
+## Prompt for scenery
 
-### Example
+> Detailed 16-bit pixel art for a top-down role-playing game, 32 pixels per metre. [Subject]. Dark, dense and overgrown, muted greens and browns, dim light from the upper left, dithered shading, irregular edges. Main colours: [hex codes]. Transparent or plain background, no text.
 
-> 2D game character, inked cartoon style. A small living tree stump with a cut top showing its rings, one twig arm with a leaf, slanted yellow-green eyes. Full body, seen from the side, facing right, standing upright. Thick, even, dark purple-brown outline. Flat colours with one hard-edged shadow on the lower right, light from the upper left. Round, chunky shapes and few details. Main colours: #6e4c35, #c9a26a, #7f9148, #c8f04a. Plain white background, no ground, no shadow under the feet, no text.
+Generated pixel art rarely follows a true pixel grid. Scale it down to the art size without smoothing and repair it by hand.
 
-This prompt has not been tried in an image tool yet. Whoever tries it first can improve it with a pull request.
+**Leave out of both:** cute, chibi, big head, big eyes, thick outline, bright colours, glossy, 3D, gore, and the names of living artists or other games.
 
-## When it does not fit
-
-- **The outline is too thin or uneven:** scale first, then redraw the outline at 8 pixels.
-- **The colours are off:** replace them with the values in [Colours](colors.md).
-- **Parts are needed for animation:** cut the picture into parts and draw what was hidden.
+These prompts have not been tried in an image tool yet. Whoever tries them first can improve them with a pull request.
