@@ -1,113 +1,137 @@
-# How to contribute
-Follow the next steps to contribute your changes towards to project.
+# Contributing to JDungeon
 
-## Contribution steps
+JDungeon is made by players for players. This guide explains how an idea becomes
+part of the game, who decides, and what a contribution should look like. It
+applies to everyone, and to every agent working for someone.
 
-### Fork the Repository
+## AI and creativity
 
-On the project's GitHub page, click the "Fork" button in the upper right corner. This creates a copy of the project's repository in your GitHub account.
+Contributions made with AI are welcome. We see AI as an accelerator for people's
+creativity, not as a replacement for it. The ideas, the taste and the
+responsibility stay with people.
 
-### Clone the Forked Repository
+- **Review your own work first.** Read, run and understand everything you submit
+  before you ask someone else to look at it. Unreviewed AI output, or slop, will
+  be sent back.
+- **Say so.** If AI made a substantial part of the work, mention it in the pull
+  request.
+- **A person is responsible.** Every contribution has a person who can explain it
+  and answers questions about it.
 
-Clone the forked repository to your local machine using the git clone command. Replace <your-forked-repo-url> with the actual URL of your forked repository:
+## From idea to game
 
-```bash
-git clone <your-forked-repo-url>
+Every new monster, quest, item, skill or rule follows the same path.
+
+```mermaid
+flowchart LR
+  idea[Idea<br/>issue] --> fits{Fits the game?}
+  fits -- no --> closed[Closed or kept for later,<br/>with a reason]
+  fits -- yes --> sheet[Design sheet<br/>pull request]
+  sheet --> approved{Approved?}
+  approved -- changes needed --> sheet
+  approved -- yes --> task[Build task<br/>issue]
+  task --> build[Build<br/>pull request with tests]
+  build --> checks{Checks pass?}
+  checks -- fix --> build
+  checks -- yes --> game[In the game]
 ```
 
-### Set Up Upstream Remote
+1. **Idea.** Anyone opens an issue that answers three questions: what is it, what
+   does it add for the player, and which existing content is closest to it? No
+   numbers are needed.
+2. **First decision.** The idea is accepted, kept for later, or closed. Each
+   answer comes with a reason.
+3. **Design sheet.** Anyone copies the matching [template](docs/templates),
+   fills it in, and opens a pull request. Discussion happens there. Merging it
+   means the design is approved.
+4. **Build task.** An approved sheet gets an issue labelled `ready to build`. It
+   links the sheet and says what is included, what is not, and which acceptance
+   tests must pass. If something is still unclear, the task is not ready.
+5. **Build.** One pull request per task, with the tests. If the builder has to
+   guess, the sheet is corrected first, in the same pull request, and the
+   approver is asked to look at it.
 
-Add a remote reference to the original project repository. This allows you to keep your forked repository in sync with any changes in the original repository:
+### Smaller changes take a shorter path
 
-```bash
-git remote add upstream <original-repo-url>
-```
+| Change | What it needs |
+| --- | --- |
+| Typo, broken link, or bug fix that follows the design | A pull request |
+| A number in an approved design | A pull request that changes the sheet and the game, with a simulation or playtest result |
+| New content that uses only existing rules | The full path |
+| A new rule, or a change to one | The full path, with a design document instead of a sheet |
 
-### Create a New Branch
+## Who decides
 
-Before making any changes, create a new branch for your contribution. This helps keep your changes isolated from the main branch:
+| Role | Can do | Who |
+| --- | --- | --- |
+| Contributor | Propose, write sheets, build, review, playtest | Anyone, including agents |
+| Area lead | Approve sheets and pull requests in one area, such as art or quests | Nobody yet. Jonathan can invite people who have contributed well. |
+| Maintainer | Approve everything, change rules, settle disagreements | [Jonathan](https://github.com/jonathaneeckhout) |
 
-```bash
-git checkout -b <branch-name>
-```
+- **During the MVP, only the maintainer approves designs.**
+- **Agents never approve.** They can propose, build and review, but a person makes
+  both design decisions.
+- **Designs are judged on merit:** first against the
+  [design principles](docs/gameplay/overview.md#design-principles), then on
+  whether they can be built with existing rules.
+- **Disagreement:** both options are written down in the pull request with one
+  argument each, and the maintainer picks.
+- **Changing a decision:** open a new pull request on the sheet that says what has
+  been learned since.
 
-### Make Changes
+## Design documents and sheets
 
-Make the desired changes or additions to the codebase in your local branch.
+Templates are in [docs/templates](docs/templates). A filled-in sheet goes in
+`docs/content/monsters/`, `docs/content/quests/`, `docs/content/items/` or
+`docs/content/skills/`, one file each, named after its `id`.
 
-### Test your changes
+- Distances are in virtual metres, times in seconds, and speeds in metres per
+  second.
+- An `id` is lower case with underscores and never changes, even if the name does.
+- A number is written down in one place. Other documents link to it.
+- A number nobody has tested yet is marked as a guess.
+- Every rule has at least one example with numbers that can be checked by hand.
+- "Not covered yet" lists what is missing, so that nobody fills the gap silently.
 
-Test if your changes work. Make also sure that your changes don't break other functionality of the game.
+## Code
 
-Reviewing code takes a lot of time. By doing some simple tests you can help the reviewers to prevent them spending time detecting regressions and let them focus on the newly added feature.
+- **Engine and language:** Godot 4.8 with GDScript.
+- **Style:** the [official GDScript style guide](https://docs.godotengine.org/en/4.8/tutorials/scripting/gdscript/gdscript_styleguide.html),
+  with static types. File names are in snake_case.
+- **Formatting:** [GDScript Toolkit](https://github.com/scony/godot-gdscript-toolkit).
+  Whether it handles Godot 4.8 still has to be tried.
+- **Numbers:** health, damage, prices and times come from data files, never from
+  the code itself.
+- **Server decides:** the server works out every hit, reward and purchase. The
+  client only asks and shows.
 
+## Art and sound
 
-### Use Code Style for Scripts
+The pull request names the maker, the source and the licence of every file. If an
+image or sound was generated, it also names the tool.
 
-JDungeon uses the code style defined by [GDtoolkit](https://pypi.org/project/gdtoolkit/). Use this tool to format your code. It can also be added as a plugin to VSCode.
+Images follow the [visual style](docs/graphics/view.md), which fixes the drawing
+style, colours and dimensions. If you use an image tool, start with
+[Generating images](docs/graphics/generating_images.md). Sound is not covered yet.
 
-### Remove any Debug Code
+## Pull requests
 
-Remove any code that has been used for debugging the code. The PR should contain the code in it's final form.
+A pull request covers one task. It says what changed, which sheet it follows, and
+how to test it. The [acceptance tests](docs/acceptance_tests.md) of that sheet
+must pass.
 
-### Add meaningfull Logging
+## Keeping design and game in step
 
-Use the GodotLogger Node to write meaningfull logs. When running your code it should not bloat the logs but when a crash occurs the logs should indicate what happened.
+The approved design is the truth. If the game behaves differently, one of the two
+has a bug, and someone opens an issue labelled `design mismatch`.
 
-### Filenames should match the Rest of the Project
-
-Scene filenames are Camel case names, same goes for the scripts attached to the scene.
-
-Classes scripts should have Camel case names as well.
-
-Scripts without any class are just all lower case names.
-
-### Commit Changes
-
-After making changes, commit them with a meaningful commit message:
-
-```bash
-git add .
-git commit -m "Your descriptive commit message here"
-```
-
-### Sync with Upstream
-
-Before pushing your changes, sync your forked repository with the original repository to ensure you're working with the latest code:
-
-```bash
-git fetch upstream
-git merge upstream/main  # or the appropriate branch
-```
-
-### Resolve Conflicts (If Any)
-
-If there are conflicts between your changes and the upstream changes, resolve them in your local repository.
-
-### Push Changes: Push your changes to your forked repository on GitHub
-
-```bash
-git push origin <branch-name>
-```
-
-### Create a Pull Request (PR)
-
-On your forked repository's GitHub page, you'll see a prompt to create a pull request from your branch to the original repository's main branch. Fill in the necessary details, including a descriptive title and a clear description of your changes.
-
-If your changes consists of UI or art stuff make sure to add some screenshots to showcase them.
-
-### Document how to test your changes
-
-Inside the pull request write down how the reviewers can test the functionality.
-
-### Engage in Discussions/Comments
-
-Your PR might undergo review, feedback, and discussions. Be responsive and willing to make necessary changes based on feedback.
-
-### Finalize and Merge
-
-Once your changes are approved and any requested changes are made, the project maintainers will merge your PR into the main repository.
-
-### Celebrate Your Contribution!
-
-Congratulations, you've successfully contributed to an open-source project! Your changes are now part of the project's codebase.
+1. **Change both together.** A pull request that changes how the game behaves also
+   changes the sheet or rule it came from. Without that it is not merged.
+2. **Status on every sheet.** `proposed` while its pull request is open,
+   `approved` once the approver merges it, and `built` once it is in the game.
+3. **An automatic check, once there is a game.** Each sheet starts with a small
+   block of facts that a script can read. On every pull request, the script
+   compares that block with the game's data for every `built` sheet, and fails if
+   they differ. Until then, reviewers do this by hand.
+4. **A read-through before each release.** Someone plays through what is new with
+   the sheets open.
