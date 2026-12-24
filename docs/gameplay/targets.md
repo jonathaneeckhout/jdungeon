@@ -28,6 +28,7 @@ A target may support multiple interactions, and the available options can depend
 
 ## Shared encounters
 
-Players who meaningfully contribute to an encounter receive individual
-progression credit. This prevents a shared-world encounter from becoming
-unavailable merely because another player reached it first.
+Players who contribute enough to an encounter receive individual
+[credit](multiplayer_rules.md#credit-for-a-fight). This prevents a shared-world
+encounter from becoming unavailable merely because another player reached it
+first.

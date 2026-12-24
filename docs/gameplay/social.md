@@ -2,6 +2,9 @@
 JDungeon is designed as a shared world where players can meet, cooperate, and
 help one another.
 
+The exact rules for rewards, parties, chat and friends are in
+[Multiplayer rules](multiplayer_rules.md).
+
 ## Core features
 
 The initial social systems are:
