@@ -23,7 +23,7 @@ martial attacks, and flexible offensive or supportive utility.
 
 In the MVP, each class has four fixed skills:
 
-- **Warrior:** Heavy Strike, Guard, Challenge, Cleave.
+- **Warrior:** Heavy Strike, Guard, Cleave, Challenge.
 - **Mage:** Firebolt, Frost Snare, Arcane Ward, Flame Burst.
 - **Ranger:** Aimed Shot, Roll Back, Crippling Shot, Poison Arrow.
 - **Monk:** Palm Strike, Mending Touch, Rushing Kick, Circle of Renewal.
