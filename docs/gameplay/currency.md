@@ -1,11 +1,14 @@
 # Currency
 Gold is the initial player currency.
 
+The exact amounts, prices and trader rules are in
+[Item and gold rules](item_rules.md).
+
 ## Earning gold
 
-Players earn gold by selling loot to trader NPCs. Other sources, such as quest
-rewards or direct monster rewards, may be added when they support the economy
-without making loot meaningless.
+Players earn gold mainly by selling loot to trader NPCs. Some monsters also drop
+gold, and most quests give a little. These sources stay small enough that loot
+keeps its value.
 
 Selling loot is an optional way to turn unwanted items into useful purchasing
 power. Players should be able to keep, equip, or otherwise use valuable items
