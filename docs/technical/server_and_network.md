@@ -37,6 +37,55 @@ The game should feel right with a delay of up to 150 milliseconds and stay playa
 - **Charge skills:** the player's game reports how long the key was held. The server accepts this if it is within 0.2 seconds of its own measurement, and otherwise uses its own.
 - **Two requests at once:** the server handles requests in the order they arrive. If two players accept the last place in a party, the second is told that the party is full.
 
+## How the code is organised
+
+Client and server are one Godot project, so both always use the same messages and the same maps.
+
+| Folder | Holds |
+| --- | --- |
+| `client` | Graphics, sound, screens, input, and smoothing of movement |
+| `server` | Fights, monsters, loot, quests, saving, and the checks on every request |
+| `shared` | The messages, maps, path finding, and data such as items and skills |
+
+- `client` and `server` never use each other's files. Both may use `shared`, and `shared` uses neither.
+- Each kind of character has two scenes: a small one for the server, and one with graphics for the client. No scene or script serves both by asking "am I the server?".
+
+## Messages
+
+The game uses Godot's remote procedure calls (RPCs). They are all declared in `shared`, in one place, and pass each message on to the client or server code.
+
+**Positions** go out as one compact message per player, 10 times per second. It holds the number of the server step and the position of every character that player is told about. All positions in it are from the same moment. If a player's connection falls behind, the server skips position messages for that player and later sends the newest one.
+
+**Everything else** has its own message and is never skipped: a character appearing or disappearing, health, effects, skills, loot, chat, and all requests from the player.
+
+MultiplayerSynchronizer and MultiplayerSpawner are not used for characters. In a test of the network load alone, with 100 clients on one computer that each saw 40 to 60 characters, all moving, they were fast enough, but they give less control over what is sent when:
+
+| Method | Server load, one processor core | Data per player |
+| --- | --- | --- |
+| One RPC per character | 31% | 60 KB per second |
+| MultiplayerSynchronizer | 7% | 10 KB per second |
+| One compact message | 5% | 5 KB per second |
+
+**Ids:** the server gives every character in the world its own number, and messages use that number. A player's character is never identified by its connection or by a node name, so it stays the same character after reconnecting.
+
+## Walking
+
+1. The client sends the destination, finds a path and starts walking at once. While the mouse button is held, it sends a new destination at most 5 times per second. That number is a guess.
+2. The server finds its own path on the same map and moves the character by its own clock. It never uses a position, speed or time measured by the client to move a character.
+3. Differences are corrected as described in [Hiding the delay](#hiding-the-delay).
+
+The client predicts only its own character's walking. It shows everything else as the server reports it. Characters [walk through each other](../gameplay/controls.md#details-of-moving-and-clicking), so both paths depend only on the map and rarely differ.
+
+## Maps on the server
+
+The one server program runs both maps, each as its own separate Godot world. Walls, paths and characters on one map do not affect the other. A player is only told about characters on their own map, except for party members and friends as described in the [multiplayer rules](../gameplay/multiplayer_rules.md).
+
+## Testing with several players
+
+- **By hand:** one server and two clients, started together from the Godot editor.
+- **Slow connections:** an adjustable delay on all messages, for test builds only.
+- **Crowds:** clients without graphics that walk around by themselves, up to the target of 100 players.
+
 ## Limits against abuse
 
 - Requests beyond 30 per second from one player are ignored. A player who keeps flooding the server is disconnected.
@@ -62,6 +111,9 @@ The game should feel right with a delay of up to 150 milliseconds and stay playa
 ## How to tell it is built correctly
 
 - [ ] A changed client that asks for a skill during its cooldown, at twice the range or without resource is refused.
+- [ ] A changed client that reports a false time or speed does not walk faster than anyone else.
+- [ ] A character on one map is not stopped by walls or seen by players on the other.
+- [ ] With 100 test clients, 40 of them in view of each other, the server still makes 20 steps per second.
 - [ ] With 150 milliseconds of added delay, all four classes can finish the first journey.
 - [ ] All tests in the design documents pass in Chrome and in Firefox, not only in the desktop version.
 
