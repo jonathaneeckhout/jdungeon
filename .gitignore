@@ -1,0 +1,21 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Export output
+/build/
+/builds/
+/export/
+*.pck
+*.tmp
+
+# Secrets (TLS keys, server config)
+.env
+*.key
+*.pem
+*.keystore
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

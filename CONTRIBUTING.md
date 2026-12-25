@@ -97,6 +97,8 @@ Templates are in [docs/templates](docs/templates). A filled-in sheet goes in
 ## Code
 
 - **Engine and language:** Godot 4.8 with GDScript.
+- **Setup:** [Project setup](docs/technical/project_setup.md) explains how to open the
+  project.
 - **Style:** the [official GDScript style guide](https://docs.godotengine.org/en/4.8/tutorials/scripting/gdscript/gdscript_styleguide.html),
   with static types. File names are in snake_case.
 - **Formatting:** [GDScript Toolkit](https://github.com/scony/godot-gdscript-toolkit).
