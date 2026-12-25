@@ -31,6 +31,7 @@ interaction cannot be performed, the game should indicate why when practical.
 
 - **Holding the right button** on the ground keeps the character walking towards the pointer.
 - **Obstacles:** the character walks around them. If a spot cannot be reached, it goes to the nearest point that can.
+- **Other characters are not obstacles:** players, monsters and NPCs walk through each other. Nobody can block a gate or a path.
 - **Attacking** a monster out of range walks the character up to it. The character then keeps following that monster until the player moves, stops or changes target. It never follows during a cast or charge.
 - **Distance:** talking to NPCs and using objects work from 2 metres, and looting from 1.5 metres. The character walks there first.
 - **Right-clicking an NPC, an object or loot** does not change the selected target.
@@ -74,3 +75,4 @@ In a browser, Esc also leaves full screen, and the game cannot prevent that. The
 ## How to tell it is built correctly
 
 - [ ] Typing "1234 bclm" in chat uses no skill and opens no window.
+- [ ] A player walks straight through another player, a monster and an NPC.
