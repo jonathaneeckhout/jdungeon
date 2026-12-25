@@ -50,5 +50,8 @@ from outside that page:
 | C16 | A Warrior uses Cleave with a passive monster in range that nobody is fighting or has selected | That monster takes no damage | Automatic |
 | C17 | A normal monster is defeated, with no player within 4 m of its spawn point | A new one appears after 30 seconds | Automatic |
 | C18 | Ten players of each class each fight five even-level normal monsters alone | The median fight takes 6 to 8 seconds for every class | Playtest |
+| C19 | Three boars standing together are fighting a player who stands still in open ground | Each stops 1.2 m from the player and at least 1 m from the others, and all three attack | Automatic |
+| C20 | A player surrounded by seven monsters walks away through them | The player is not slowed or stopped | Two players |
+| C21 | Eight monsters fight one player who stands still | All eight attack | Automatic |
 
 Tests for other rules belong in the document that describes them, in the same form.

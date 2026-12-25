@@ -31,8 +31,8 @@ interaction cannot be performed, the game should indicate why when practical.
 
 - **Holding the right button** on the ground keeps the character walking towards the pointer.
 - **Obstacles:** the character walks around them. If a spot cannot be reached, it goes to the nearest point that can.
-- **Other characters are not obstacles:** players, monsters and NPCs walk through each other. Nobody can block a gate or a path.
-- **Attacking** a monster out of range walks the character up to it. The character then keeps following that monster until the player moves, stops or changes target. It never follows during a cast or charge.
+- **Other characters are not obstacles:** players, monsters and NPCs walk through each other. Nobody can block a gate or a path. In a fight, monsters [spread out around their target](combat_rules.md#where-monsters-stand).
+- **Attacking** a monster out of range walks the character up to it, until it is within attack range. The character then keeps following that monster until the player moves, stops or changes target. It never follows during a cast or charge.
 - **Distance:** talking to NPCs and using objects work from 2 metres, and looting from 1.5 metres. The character walks there first.
 - **Right-clicking an NPC, an object or loot** does not change the selected target.
 - **Overlapping targets:** a left-click prefers monsters, then players, then NPCs. A right-click prefers monsters, then NPCs, then objects such as the Rootstone, then loot. Among equals, the one closest to the pointer wins.

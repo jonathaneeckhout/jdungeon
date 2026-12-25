@@ -168,6 +168,21 @@ Some abilities have a **wind-up**: the monster marks the area it will hit, waits
 - **Hostile monsters** also attack any player who comes within 4 metres in clear sight. That player starts with 1 threat.
 - Monsters placed as a group join the fight together.
 
+### Where monsters stand
+
+Characters [walk through each other](controls.md#details-of-moving-and-clicking), but monsters in a fight do not stand on top of their target or of each other. The server decides where they stand.
+
+- **Stopping:** a monster stops 1.2 metres from its target, just inside its range of 1.5. It follows again when the target is out of range.
+- **Spreading out:** each monster takes the nearest free spot around its target that it can reach, at least 1 metre from other fighting monsters. It does not walk to the far side if there is room in front, so area skills can still hit a group.
+- **Too many:** seven monsters fit around one player. Any more stand closer together, and none of them waits for a turn.
+- **Standing on a monster:** if a player stops less than 0.6 metres from a monster that is attacking them, it steps back to 1.2 metres.
+- **Attacks come first:** moving to a better spot never delays an attack. A monster does not move during a wind-up, or while stunned or rooted.
+- **Holding Roots** are an exception, because they grow on the player they hold.
+
+These distances are guesses and are the same for every monster. Large ones, such as Grudgewood, may need more space once their pictures are in the game.
+
+**Example:** three boars chase a player from the south. The first stops 1.2 metres south of the player. The other two stop on either side of it, 1 metre away and also 1.2 metres from the player. A Flame Burst on the middle boar, with its radius of 2 metres, hits all three.
+
 ### Threat
 
 Each monster keeps its own threat list, with one number per player.
