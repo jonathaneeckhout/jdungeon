@@ -21,6 +21,46 @@ How to open JDungeon on your own computer.
 Godot creates a `.godot/` folder the first time. It is a local cache and is not
 committed.
 
+## Run the game
+
+The game needs a server and at least one client. In these commands, `godot` stands for
+the Godot program on your computer.
+
+1. Start the server from the project folder:
+
+   ```bash
+   godot --headless res://server/main.tscn
+   ```
+
+2. Start a client by pressing **Run Project** in the editor, or with:
+
+   ```bash
+   godot
+   ```
+
+The client shows "Connected" when the server has answered. It uses port 9080 on your own
+computer. To change that, put the options after `--`:
+
+```bash
+godot --headless res://server/main.tscn -- --port=9000
+godot -- --address=localhost --port=9000
+```
+
+The connection is not encrypted yet, so use it only for development.
+
+## Run the tests
+
+The tests use [GUT](https://github.com/bitwes/Gut), which is part of the project in
+`addons/gut`. Run them in the **GUT** panel of the editor, or with:
+
+```bash
+godot --headless -s addons/gut/gut_cmdln.gd
+```
+
+After a fresh clone, open the project in the editor once before using the command.
+
+GUT 9.7.1 is made for Godot 4.7. Update it when there is a version for Godot 4.8.
+
 ## Godot AI
 
 [Godot AI](https://github.com/hi-godot/godot-ai) lets an AI assistant, such as
