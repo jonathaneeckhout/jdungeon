@@ -99,6 +99,12 @@ Templates are in [docs/templates](docs/templates). A filled-in sheet goes in
 - **Engine and language:** Godot 4.8 with GDScript.
 - **Setup:** [Project setup](docs/technical/project_setup.md) explains how to open the
   project.
+- **Folders:** `client`, `server` and `shared`, as described in
+  [Server and network](docs/technical/server_and_network.md#how-the-code-is-organised).
+  Inside them, files are grouped by feature, not by type: a scene, its script and its
+  art stay together.
+- **Tests:** in `tests`, with [GUT](https://github.com/bitwes/Gut).
+  [Project setup](docs/technical/project_setup.md#run-the-tests) explains how to run them.
 - **Style:** the [official GDScript style guide](https://docs.godotengine.org/en/4.8/tutorials/scripting/gdscript/gdscript_styleguide.html),
   with static types. File names are in snake_case.
 - **Formatting:** [GDScript Toolkit](https://github.com/scony/godot-gdscript-toolkit).
@@ -111,7 +117,8 @@ Templates are in [docs/templates](docs/templates). A filled-in sheet goes in
 ## Art and sound
 
 The pull request names the maker, the source and the licence of every file. If an
-image or sound was generated, it also names the tool.
+image or sound was generated, it also names the tool. The same facts go in
+[CREDITS.md](CREDITS.md).
 
 Images follow the [visual style](docs/graphics/view.md), which fixes the drawing
 style, colours and dimensions. If you use an image tool, start with

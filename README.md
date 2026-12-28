@@ -37,6 +37,7 @@ documented in [docs/gameplay](docs/gameplay):
 - [How to contribute](CONTRIBUTING.md)
 - [Project setup](docs/technical/project_setup.md)
 - [Code of conduct](CODE_OF_CONDUCT.md)
+- [Credits](CREDITS.md)
 - [Content templates](docs/templates)
 - [MVP success criteria](docs/mvp_success.md)
 - [Acceptance tests](docs/acceptance_tests.md)

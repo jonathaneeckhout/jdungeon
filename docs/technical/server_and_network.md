@@ -49,10 +49,15 @@ Client and server are one Godot project, so both always use the same messages an
 
 - `client` and `server` never use each other's files. Both may use `shared`, and `shared` uses neither.
 - Each kind of character has two scenes: a small one for the server, and one with graphics for the client. No scene or script serves both by asking "am I the server?".
+- Client and server each have their own start scene: `client/main.tscn` and `server/main.tscn`.
+- A map is one scene in `shared/maps`, with its walls, paths and graphics together. Map graphics are the only art in `shared`.
+- An automatic test, `tests/test_boundaries.gd`, checks which folders use each other.
 
 ## Messages
 
 The game uses Godot's remote procedure calls (RPCs). They are all declared in `shared`, in one place, and pass each message on to the client or server code.
+
+That place is the scene `shared/network/network.tscn`. Both start scenes include it as `Main/Network`, because Godot delivers a message to the node with the same path on the other side. It passes messages on as signals, so it does not need to know the client or the server.
 
 **Positions** go out as one compact message per player, 10 times per second. It holds the number of the server step and the position of every character that player is told about. All positions in it are from the same moment. If a player's connection falls behind, the server skips position messages for that player and later sends the newest one.
 
