@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://client/clock/clock_text.gd" id="1_clock"]
+
+[node name="ClockText" type="Label"]
+visible = false
+offset_left = 8.0
+offset_top = 8.0
+script = ExtResource("1_clock")

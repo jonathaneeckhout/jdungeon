@@ -21,7 +21,7 @@ If a rule in a design page changes, change that page too.
 | --- | --- | --- |
 | [1. Connect](#1-connect) | A client connects from the browser, and an outdated one is refused | Done |
 | [2. Temporary login](#2-temporary-login) | You type a name and are in the world | Done |
-| [3. Clock sync](#3-clock-sync) | The client knows the server's time and the delay | To do |
+| [3. Clock sync](#3-clock-sync) | The client knows the server's time and the delay | Done |
 | [4a. Walk on the server](#4a-walk-on-the-server) | Two windows see each other walk | To do |
 | [4b. Walk smoothly](#4b-walk-smoothly) | Your own character reacts at once, others move smoothly | To do |
 | [5. Change maps](#5-change-maps) | Characters move safely between two maps | To do |
@@ -113,7 +113,8 @@ login with the same name is refused, while a real account
   It adds that many milliseconds to the round trip, half in each direction, and keeps
   messages in order. It works in debug builds only.
 - Options in the address of the page, such as `?delay=150`, because a browser has no
-  command line.
+  command line. This works in debug builds only, so that nobody can send a player a link
+  that connects the real game to another server.
 - A small text in the corner with the delay and the estimated server step.
 
 The client uses this clock only to show things. The server

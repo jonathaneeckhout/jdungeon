@@ -52,6 +52,11 @@ godot --headless res://server/main.tscn -- --dev-login --port=9000
 godot -- --address=localhost --port=9000
 ```
 
+To test a slow connection, add `--delay=150` to a client. Every message then takes 75
+milliseconds longer in each direction, so 150 there and back. It works in debug builds
+only. The corner of the game shows the measured delay. That is a bit more than what you
+added, because messages also wait for the next frame.
+
 The connection is not encrypted yet, so use it only for development.
 
 ### Run it in the browser
@@ -74,6 +79,9 @@ Install the export templates once on each computer, in the editor under
    ```
 
 3. Open `http://localhost:8000`.
+
+A browser has no command line, so put options in the address of the page:
+`http://localhost:8000/?delay=150&port=9000`. This works in debug builds only.
 
 Keep the game visible: browsers pause a hidden tab. `export_presets.cfg` holds the
 settings of the build and is shared by everyone, so never put a password or key in it.
