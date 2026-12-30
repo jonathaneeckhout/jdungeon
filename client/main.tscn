@@ -1,18 +1,30 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://coxethgntgi16"]
 
-[ext_resource type="Script" path="res://client/main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://co6iamxil2gx3" path="res://client/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://shared/network/network.tscn" id="2_network"]
 
-[node name="Main" type="Node"]
+[node name="Main" type="Node" unique_id=1718158221]
 script = ExtResource("1_main")
 
-[node name="Network" parent="." instance=ExtResource("2_network")]
+[node name="Network" parent="." unique_id=2014589185 instance=ExtResource("2_network")]
 
-[node name="Status" type="Label" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=1971883580]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="Center" unique_id=19233440]
+layout_mode = 2
+
+[node name="Status" type="Label" parent="Center/Box" unique_id=1687070639]
+unique_name_in_owner = true
+layout_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="TryAgain" type="Button" parent="Center/Box" unique_id=1190372284]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Try again"
