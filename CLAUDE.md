@@ -28,7 +28,7 @@ wrong, ask the person you work with instead of choosing one silently.
 - **A green test run can hide a broken test.** GUT skips a test file that does not parse
   and still exits with 0. Check that the output has no `SCRIPT ERROR` and that the number
   of scripts and tests is what you expect.
-- **Import noise:** opening or importing the project changes `.import` files in
+- **Import noise:** opening or importing the project can change `.import` files in
   `addons/gut`. Leave those out of commits. Do commit the `.uid` file next to each new
   script.
 - **Node paths matter:** client and server must both have the messages at `Main/Network`.
