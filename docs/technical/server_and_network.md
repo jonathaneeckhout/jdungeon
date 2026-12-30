@@ -21,7 +21,7 @@ These are starting values, not yet tested.
 | Server steps | 20 per second. "At the same moment" in the combat rules means in the same step. |
 | Position updates to players | 10 per second |
 | Health, effects, skills and loot | Sent in the step where they change |
-| Other players and monsters | Shown about 0.2 seconds in the past, so they move smoothly |
+| Other players and monsters | Shown about 0.2 seconds in the past, so they move smoothly. [A bit more](#hiding-the-delay) on a slow connection. |
 | What a player is told about | Everything within 25 metres, dropped again beyond 30. The corner of the screen is 17.2 metres away. |
 | Party members farther away | Position, health and resource once per second |
 | Target size | 100 players online, 40 of them in view of each other |
@@ -30,7 +30,8 @@ These are starting values, not yet tested.
 
 The game should feel right with a delay of up to 150 milliseconds and stay playable up to 300. The rules for range, pressing early and charge skills add small margins to the combat rules.
 
-- **Walking:** if the player's game and the server disagree by less than 0.5 metres, the character slides to the right place. Beyond 2 metres it jumps. In between, it slides faster.
+- **Walking:** if the player's game and the server disagree by less than 0.5 metres, the character slides to the right place. Beyond 2 metres it jumps. In between, it slides faster. The slow slide is 1 metre per second and the fast one 4. Being up to 0.1 seconds earlier or later at the same place does not count as a disagreement. These three numbers are guesses.
+- **Other characters:** they are shown 0.2 seconds in the past. If the delay is above 100 milliseconds, this becomes half the delay plus 0.15 seconds, because the next position would otherwise often arrive too late. With 300 milliseconds of delay that is 0.3 seconds. The 0.15 is a guess.
 - **Skills:** the button reacts at once, but damage, cost and cooldown appear when the server confirms. A refused skill costs nothing.
 - **Range:** the server accepts a skill or attack up to 0.5 metres beyond its range, because the player sees monsters slightly late.
 - **Pressing early:** a skill pressed in the last 0.3 seconds of the 1-second wait, or of its own cooldown, is used as soon as it can be.
