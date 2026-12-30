@@ -36,6 +36,7 @@ documented in [docs/gameplay](docs/gameplay):
 
 - [How to contribute](CONTRIBUTING.md)
 - [Project setup](docs/technical/project_setup.md)
+- [Build plan](docs/technical/build_plan.md)
 - [Code of conduct](CODE_OF_CONDUCT.md)
 - [Credits](CREDITS.md)
 - [Content templates](docs/templates)
