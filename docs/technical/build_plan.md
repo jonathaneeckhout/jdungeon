@@ -19,7 +19,7 @@ If a rule in a design page changes, change that page too.
 
 | Step | Result | Status |
 | --- | --- | --- |
-| [1. Connect](#1-connect) | A client connects from the browser, and an outdated one is refused | Partly there |
+| [1. Connect](#1-connect) | A client connects from the browser, and an outdated one is refused | Done |
 | [2. Temporary login](#2-temporary-login) | You type a name and are in the world | To do |
 | [3. Clock sync](#3-clock-sync) | The client knows the server's time and the delay | To do |
 | [4a. Walk on the server](#4a-walk-on-the-server) | Two windows see each other walk | To do |
@@ -237,9 +237,9 @@ hosting, and the open points at the end of
 
 ## The browser build
 
-Part of step 1. It was tried with Godot 4.8 on the project as it was before step 1: two
-Chromium tabs connected to the server, and the build is 32 MB, or 10 MB if the web host
-compresses it. Firefox was not tried.
+Part of step 1. [Project setup](project_setup.md#run-it-in-the-browser) says how to make
+and open it. It was tried with Godot 4.8 in Chrome and Firefox, and the build is 32 MB, or
+10 MB if the web host compresses it.
 
 - **Export templates:** each developer installs them once, in the editor under
   **Editor → Manage Export Templates**.

@@ -48,6 +48,30 @@ godot -- --address=localhost --port=9000
 
 The connection is not encrypted yet, so use it only for development.
 
+### Run it in the browser
+
+Install the export templates once on each computer, in the editor under
+**Editor → Manage Export Templates**. Then, from the project folder:
+
+1. Make the browser build. Repeat this after every change to the client or `shared`:
+
+   ```bash
+   mkdir -p build/web
+   godot --headless --export-debug Web
+   ```
+
+2. Start the server as described above, and in another terminal a web server for the
+   page, because the game does not work when opened as a file:
+
+   ```bash
+   python3 -m http.server 8000 --bind 127.0.0.1 --directory build/web
+   ```
+
+3. Open `http://localhost:8000`.
+
+Keep the game visible: browsers pause a hidden tab. `export_presets.cfg` holds the
+settings of the build and is shared by everyone, so never put a password or key in it.
+
 ### Start everything from the editor
 
 Godot can start one server and two clients with a single press of **Run Project**. Set

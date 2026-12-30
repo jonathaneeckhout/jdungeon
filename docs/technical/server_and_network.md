@@ -59,6 +59,8 @@ The game uses Godot's remote procedure calls (RPCs). They are all declared in `s
 
 That place is the scene `shared/network/network.tscn`. Both start scenes include it as `Main/Network`, because Godot delivers a message to the node with the same path on the other side. It passes messages on as signals, so it does not need to know the client or the server.
 
+**Network version:** before any message, both sides compare one number, `Network.VERSION`. If it differs, the server does not let the client in, and the client says that an update is needed. Every pull request that adds, removes or changes a message raises this number. Godot numbers the messages, so without this check a message from an old client can arrive as a different one.
+
 **Positions** go out as one compact message per player, 10 times per second. It holds the number of the server step and the position of every character that player is told about. All positions in it are from the same moment. If a player's connection falls behind, the server skips position messages for that player and later sends the newest one.
 
 **Everything else** has its own message and is never skipped: a character appearing or disappearing, health, effects, skills, loot, chat, and all requests from the player.
