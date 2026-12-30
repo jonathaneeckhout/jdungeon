@@ -85,6 +85,19 @@ The client predicts only its own character's walking. It shows everything else a
 
 The one server program runs both maps, each as its own separate Godot world. Walls, paths and characters on one map do not affect the other. A player is only told about characters on their own map, except for party members and friends as described in the [multiplayer rules](../gameplay/multiplayer_rules.md).
 
+Two rules keep it possible to split the maps over several servers later:
+
+- **Maps never touch each other directly.** Code for one map does not read or change anything on another. Accounts, saving, parties, friends and private messages belong to no map, so they work the same on both.
+- **Changing maps always goes through one handover step.** This covers walking through an exit, and respawning at a Rootstone on the other map.
+
+The handover works like this:
+
+1. The old map removes the character and packs up everything that belongs to it: what is saved, plus its health, resource, cooldowns, active effects and critical hit bag.
+2. The new map places the character from that package alone, at the arrival spot. The character keeps its id.
+3. If the new map cannot take the character, it goes back to where it stood. It is never on two maps at once, and never lost.
+
+**Not in the MVP:** giving a map its own server, or running a second copy of a busy map. A server per map spreads the load, but parties, friends and private messages must then work between servers, and there is more to host. It also does not help when everyone is on the same map, which needs copies instead. This is decided on measurements, once monsters and combat exist.
+
 ## Testing with several players
 
 - **By hand:** one server and two clients, started together from the Godot editor.
@@ -118,6 +131,8 @@ The one server program runs both maps, each as its own separate Godot world. Wal
 - [ ] A changed client that asks for a skill during its cooldown, at twice the range or without resource is refused.
 - [ ] A changed client that reports a false time or speed does not walk faster than anyone else.
 - [ ] A character on one map is not stopped by walls or seen by players on the other.
+- [ ] A character that changes maps keeps its health, resource, cooldowns, active effects and party.
+- [ ] If the new map refuses a character, the character is back on the old map, with nothing lost.
 - [ ] With 100 test clients, 40 of them in view of each other, the server still makes 20 steps per second.
 - [ ] With 150 milliseconds of added delay, all four classes can finish the first journey.
 - [ ] All tests in the design documents pass in Chrome and in Firefox, not only in the desktop version.
