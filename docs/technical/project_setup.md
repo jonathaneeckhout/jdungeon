@@ -48,6 +48,24 @@ godot -- --address=localhost --port=9000
 
 The connection is not encrypted yet, so use it only for development.
 
+### Start everything from the editor
+
+Godot can start one server and two clients with a single press of **Run Project**. Set
+this up once on each computer, because Godot does not store it in the project:
+
+1. Open **Debug → Customize Run Instances**.
+2. Tick **Enable Multiple Instances** and set the number to 3.
+3. For the first instance, tick **Override Main Run Args** and enter these launch
+   arguments:
+
+   ```text
+   --headless --scene res://server/main.tscn
+   ```
+
+4. Leave the other two empty. They become the clients.
+
+The output of all three appears in the editor.
+
 ## Run the tests
 
 The tests use [GUT](https://github.com/bitwes/Gut), which is part of the project in
@@ -57,9 +75,40 @@ The tests use [GUT](https://github.com/bitwes/Gut), which is part of the project
 godot --headless -s addons/gut/gut_cmdln.gd
 ```
 
-After a fresh clone, open the project in the editor once before using the command.
+To run one test file, add its name:
 
-GUT 9.7.1 is made for Godot 4.7. Update it when there is a version for Godot 4.8.
+```bash
+godot --headless -s addons/gut/gut_cmdln.gd -gselect=test_command_line
+```
+
+After a fresh clone, and after adding a script with a new `class_name`, open the project
+in the editor or run this first:
+
+```bash
+godot --headless --import
+```
+
+Read the output, not only the last line. GUT skips a test file with a script error and
+still says that all tests passed.
+
+GUT 9.7.1 is made for Godot 4.7. Update it when there is a version for Godot 4.8. Until
+then, Godot changes some `.import` files in `addons/gut`. Leave those out of your commits.
+
+## Check the formatting
+
+With [uv](https://docs.astral.sh/uv/getting-started/installation/), install the
+[GDScript Toolkit](https://github.com/scony/godot-gdscript-toolkit) once:
+
+```bash
+uv tool install gdtoolkit==4.8.0
+```
+
+Then format and check the code:
+
+```bash
+gdformat client server shared tests
+gdlint client server shared tests
+```
 
 ## Godot AI
 

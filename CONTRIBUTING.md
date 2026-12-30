@@ -108,7 +108,8 @@ Templates are in [docs/templates](docs/templates). A filled-in sheet goes in
 - **Style:** the [official GDScript style guide](https://docs.godotengine.org/en/4.8/tutorials/scripting/gdscript/gdscript_styleguide.html),
   with static types. File names are in snake_case.
 - **Formatting:** [GDScript Toolkit](https://github.com/scony/godot-gdscript-toolkit).
-  Whether it handles Godot 4.8 still has to be tried.
+  [Project setup](docs/technical/project_setup.md#check-the-formatting) explains how to
+  run it.
 - **Numbers:** health, damage, prices and times come from data files, never from
   the code itself.
 - **Server decides:** the server works out every hit, reward and purchase. The
