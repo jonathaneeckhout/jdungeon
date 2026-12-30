@@ -19,10 +19,18 @@ signal enter_requested(peer_id: int, character_name: String)
 signal entered(character_id: int)
 ## Client: the player cannot enter the world with that name.
 signal enter_refused(reason: String)
-## Client: a character is in the world. The player's own character is reported too.
-signal character_appeared(character_id: int, character_name: String)
-## Client: a character is no longer in the world.
+## Client: a character came into sight at this position, in metres. The player's own character
+## is reported too.
+signal character_appeared(character_id: int, character_name: String, position: Vector2)
+## Client: a character is out of sight, or no longer in the world.
 signal character_disappeared(character_id: int)
+## Client: where every character in sight was at this step of the server, in metres. The id and
+## the position of a character are at the same place in both lists.
+signal positions_received(
+	server_step: int, character_ids: PackedInt32Array, positions: PackedVector2Array
+)
+## Server: a client wants its character to walk to this destination, in metres.
+signal walk_requested(peer_id: int, destination: Vector2)
 ## Server: a client asks for the server's time.
 signal time_requested(peer_id: int, sent_at: float)
 ## Client: the server was at this step when it answered the question sent at that time.
@@ -31,7 +39,7 @@ signal time_received(sent_at: float, server_step: float)
 signal version_refused(peer_id: int)
 
 ## Raise this in every pull request that adds, removes or changes a message.
-const VERSION: int = 3
+const VERSION: int = 4
 ## Both sides count time in steps of the server.
 const STEPS_PER_SECOND: int = 20
 const DEFAULT_ADDRESS: String = "localhost"
@@ -39,6 +47,8 @@ const DEFAULT_PORT: int = 9080
 
 ## The version this side reports. Only tests change it.
 var version: int = VERSION
+## Server: gets the id of a client that sends a request, and returns whether to handle it.
+var request_check: Callable = func(_peer_id: int) -> bool: return true
 
 
 func _ready() -> void:
@@ -72,14 +82,38 @@ func send_enter_refused(peer_id: int, reason: String) -> void:
 	_receive_enter_refused.rpc_id(peer_id, reason)
 
 
-## Server: tell one client that a character is in the world.
-func send_character_appeared(peer_id: int, character_id: int, character_name: String) -> void:
-	_receive_character_appeared.rpc_id(peer_id, character_id, character_name)
+## Server: tell one client that a character came into sight at this position, in metres.
+func send_character_appeared(
+	peer_id: int, character_id: int, character_name: String, position: Vector2
+) -> void:
+	_receive_character_appeared.rpc_id(peer_id, character_id, character_name, position)
 
 
-## Server: tell one client that a character is no longer in the world.
+## Server: tell one client that a character is out of sight, or no longer in the world.
 func send_character_disappeared(peer_id: int, character_id: int) -> void:
 	_receive_character_disappeared.rpc_id(peer_id, character_id)
+
+
+## Server: tell one client where every character in its sight is, in metres.
+func send_positions(
+	peer_id: int, server_step: int, character_ids: PackedInt32Array, positions: PackedVector2Array
+) -> void:
+	_receive_positions.rpc_id(peer_id, server_step, character_ids, positions)
+
+
+## Server: returns how many bytes for this client still wait to be sent.
+func get_waiting_bytes(peer_id: int) -> int:
+	var connection: WebSocketMultiplayerPeer = (
+		multiplayer.multiplayer_peer as WebSocketMultiplayerPeer
+	)
+	if connection == null or peer_id not in multiplayer.get_peers():
+		return 0
+	return connection.get_peer(peer_id).get_current_outbound_buffered_amount()
+
+
+## Client: ask to walk to this destination, in metres.
+func send_walk(destination: Vector2) -> void:
+	_request_walk.rpc_id(MultiplayerPeer.TARGET_PEER_SERVER, destination)
 
 
 ## Client: ask for the server's time. The answer repeats [param sent_at], the time on the
@@ -94,10 +128,15 @@ func send_time(peer_id: int, sent_at: float, server_step: float) -> void:
 	_receive_time.rpc_id(peer_id, sent_at, server_step)
 
 
+## Every message a client can send must ask this first. Godot also lets clients call such
+## messages on each other, and a client can send too many of them.
+func _is_request_accepted() -> bool:
+	return multiplayer.is_server() and request_check.call(multiplayer.get_remote_sender_id())
+
+
 @rpc("any_peer", "call_remote", "reliable")
 func _request_hello() -> void:
-	# Godot also lets clients call "any_peer" messages on each other.
-	if multiplayer.is_server():
+	if _is_request_accepted():
 		hello_received.emit(multiplayer.get_remote_sender_id())
 
 
@@ -108,7 +147,7 @@ func _receive_welcome() -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func _request_enter(character_name: String) -> void:
-	if multiplayer.is_server():
+	if _is_request_accepted():
 		enter_requested.emit(multiplayer.get_remote_sender_id(), character_name)
 
 
@@ -123,8 +162,10 @@ func _receive_enter_refused(reason: String) -> void:
 
 
 @rpc("authority", "call_remote", "reliable")
-func _receive_character_appeared(character_id: int, character_name: String) -> void:
-	character_appeared.emit(character_id, character_name)
+func _receive_character_appeared(
+	character_id: int, character_name: String, position: Vector2
+) -> void:
+	character_appeared.emit(character_id, character_name, position)
 
 
 @rpc("authority", "call_remote", "reliable")
@@ -132,9 +173,22 @@ func _receive_character_disappeared(character_id: int) -> void:
 	character_disappeared.emit(character_id)
 
 
+@rpc("authority", "call_remote", "reliable")
+func _receive_positions(
+	server_step: int, character_ids: PackedInt32Array, positions: PackedVector2Array
+) -> void:
+	positions_received.emit(server_step, character_ids, positions)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _request_walk(destination: Vector2) -> void:
+	if _is_request_accepted():
+		walk_requested.emit(multiplayer.get_remote_sender_id(), destination)
+
+
 @rpc("any_peer", "call_remote", "reliable")
 func _request_time(sent_at: float) -> void:
-	if multiplayer.is_server():
+	if _is_request_accepted():
 		time_requested.emit(multiplayer.get_remote_sender_id(), sent_at)
 
 

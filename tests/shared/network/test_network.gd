@@ -1,26 +1,8 @@
-extends GutTest
-## Runs the real server and client start scenes in one process, each with its own
-## connection.
-
-const PORT: int = 19080
-const TIMEOUT: float = 5.0
-
-const ServerMain: PackedScene = preload("res://server/main.tscn")
-const ClientMain: PackedScene = preload("res://client/main.tscn")
-
-var _steps_per_second: int
-var _sides: Array[Node] = []
+extends SideTest
 
 
-func before_each() -> void:
-	_steps_per_second = Engine.physics_ticks_per_second
-
-
-func after_each() -> void:
-	for side: Node in _sides:
-		_stop_side(side)
-	_sides.clear()
-	Engine.physics_ticks_per_second = _steps_per_second
+func before_all() -> void:
+	_port = 19080
 
 
 func test_client_is_welcomed_by_server() -> void:
@@ -118,25 +100,25 @@ func test_try_again_when_the_connection_is_lost() -> void:
 func test_players_in_the_world_see_each_other() -> void:
 	_start_side(ServerMain)
 	var anna: Node = await _start_client_in_world("anna")
-	assert_true(await _wait_for_list(anna, ["Anna (you)"]))
+	assert_true(await _wait_for_names(anna, ["Anna"]))
 	assert_false(_get_login_screen(anna).visible)
 
 	var bert: Node = await _start_client_in_world("BERT")
-	assert_true(await _wait_for_list(bert, ["Anna", "Bert (you)"]))
-	assert_true(await _wait_for_list(anna, ["Anna (you)", "Bert"]))
+	assert_true(await _wait_for_names(bert, ["Anna", "Bert"]))
+	assert_true(await _wait_for_names(anna, ["Anna", "Bert"]))
 
 
 func test_a_name_can_be_used_again_after_its_player_left() -> void:
 	_start_side(ServerMain)
 	var anna: Node = await _start_client_in_world("Anna")
 	var bert: Node = await _start_client_in_world("Bert")
-	assert_true(await _wait_for_list(anna, ["Anna (you)", "Bert"]))
+	assert_true(await _wait_for_names(anna, ["Anna", "Bert"]))
 
 	_stop_side(bert)
-	assert_true(await _wait_for_list(anna, ["Anna (you)"]))
+	assert_true(await _wait_for_names(anna, ["Anna"]))
 
 	await _start_client_in_world("Bert")
-	assert_true(await _wait_for_list(anna, ["Anna (you)", "Bert"]))
+	assert_true(await _wait_for_names(anna, ["Anna", "Bert"]))
 
 
 func test_a_refused_name_says_why_and_can_be_corrected() -> void:
@@ -151,16 +133,16 @@ func test_a_refused_name_says_why_and_can_be_corrected() -> void:
 	_enter(other, "Bert2")
 	assert_true(await _wait_for_problem(other, "A name has only letters from A to Z"))
 	assert_true(_get_login_screen(other).visible)
-	assert_true(await _wait_for_list(anna, ["Anna (you)"]))
+	assert_true(await _wait_for_names(anna, ["Anna"]))
 
 	_enter(other, "Bert")
-	assert_true(await _wait_for_list(other, ["Anna", "Bert (you)"]))
+	assert_true(await _wait_for_names(other, ["Anna", "Bert"]))
 
 
 func test_a_changed_client_cannot_enter_twice() -> void:
 	_start_side(ServerMain)
 	var anna: Node = await _start_client_in_world("Anna")
-	assert_true(await _wait_for_list(anna, ["Anna (you)"]))
+	assert_true(await _wait_for_names(anna, ["Anna"]))
 	var network: Network = anna.get_node("Network")
 	watch_signals(network)
 
@@ -195,7 +177,7 @@ func test_nobody_can_enter_without_the_development_login() -> void:
 
 	assert_true(await _wait_for_problem(client, "This server does not accept logins"))
 	assert_true(_get_login_screen(client).visible)
-	assert_false(_get_online_list(client).visible)
+	assert_false(_get_world(client).visible)
 
 
 func test_a_lost_connection_leads_back_to_the_login_screen() -> void:
@@ -203,7 +185,7 @@ func test_a_lost_connection_leads_back_to_the_login_screen() -> void:
 	var anna: Node = await _start_client_in_world("Anna")
 	_stop_side(server)
 	assert_true(await _wait_for_status(anna, "Connection lost"))
-	assert_false(_get_online_list(anna).visible)
+	assert_false(_get_world(anna).visible)
 	assert_false(_get_login_screen(anna).visible)
 
 	_start_side(ServerMain)
@@ -212,7 +194,7 @@ func test_a_lost_connection_leads_back_to_the_login_screen() -> void:
 	assert_true(await _wait_for_status(anna, "Connected"))
 	assert_true(_get_login_screen(anna).visible)
 	_enter(anna, "Anna")
-	assert_true(await _wait_for_list(anna, ["Anna (you)"]))
+	assert_true(await _wait_for_names(anna, ["Anna"]))
 
 
 func test_clients_with_and_without_delay_know_the_same_server_step() -> void:
@@ -242,103 +224,6 @@ func test_clients_with_and_without_delay_know_the_same_server_step() -> void:
 func test_both_start_scenes_have_the_network_at_the_same_path() -> void:
 	assert_eq(_get_network_path(ServerMain), "Main/Network")
 	assert_eq(_get_network_path(ClientMain), "Main/Network")
-
-
-func _start_side(
-	scene: PackedScene, version: int = Network.VERSION, dev_login: bool = true, delay: int = 0
-) -> Node:
-	var side: Node = Node.new()
-	add_child_autofree(side)
-	get_tree().set_multiplayer(MultiplayerAPI.create_default_interface(), side.get_path())
-	var main: Node = scene.instantiate()
-	main.set("port", PORT)
-	if scene == ServerMain:
-		main.set("dev_login", dev_login)
-	else:
-		main.set("delay", delay)
-	(main.get_node("Network") as Network).version = version
-	side.add_child(main)
-	_sides.append(main)
-	return main
-
-
-## Starts a client that accepts every server, and sends [param sent_version] as its
-## version, or nothing if that is empty.
-func _start_changed_client(sent_version: String) -> SceneMultiplayer:
-	var side: Node = Node.new()
-	add_child_autofree(side)
-	_sides.append(side)
-	var api: SceneMultiplayer = SceneMultiplayer.new()
-	get_tree().set_multiplayer(api, side.get_path())
-	api.auth_callback = func(_peer_id: int, _data: PackedByteArray) -> void: pass
-	api.peer_authenticating.connect(_authenticate_changed_client.bind(side, sent_version))
-	var peer: WebSocketMultiplayerPeer = WebSocketMultiplayerPeer.new()
-	peer.create_client("ws://localhost:%d" % PORT)
-	api.multiplayer_peer = peer
-	return api
-
-
-func _authenticate_changed_client(peer_id: int, side: Node, sent_version: String) -> void:
-	var api: SceneMultiplayer = side.multiplayer as SceneMultiplayer
-	if not sent_version.is_empty():
-		api.send_auth(peer_id, sent_version.to_utf8_buffer())
-	api.complete_auth(peer_id)
-
-
-func _stop_side(main: Node) -> void:
-	if main.multiplayer.has_multiplayer_peer():
-		main.multiplayer.multiplayer_peer.close()
-
-
-func _wait_for_status(client: Node, status: String) -> bool:
-	return await wait_until(func() -> bool: return _get_status(client) == status, TIMEOUT)
-
-
-func _start_client_at_login() -> Node:
-	var client: Node = _start_side(ClientMain)
-	assert_true(await _wait_for_status(client, "Connected"))
-	return client
-
-
-func _start_client_in_world(character_name: String) -> Node:
-	var client: Node = await _start_client_at_login()
-	_enter(client, character_name)
-	var in_world: Callable = func() -> bool: return _get_online_list(client).visible
-	assert_true(await wait_until(in_world, TIMEOUT), "%s is in the world" % character_name)
-	return client
-
-
-func _enter(client: Node, character_name: String) -> void:
-	(_get_login_screen(client).get_node("%Name") as LineEdit).text = character_name
-	(_get_login_screen(client).get_node("%Enter") as Button).pressed.emit()
-
-
-func _wait_for_list(client: Node, names: Array[String]) -> bool:
-	var expected: String = "\n".join(["In the world:"] + names)
-	return await wait_until(
-		func() -> bool: return _get_online_list(client).text == expected, TIMEOUT
-	)
-
-
-func _wait_for_problem(client: Node, problem: String) -> bool:
-	var label: Label = _get_login_screen(client).get_node("%Problem")
-	return await wait_until(func() -> bool: return label.text == problem, TIMEOUT)
-
-
-func _get_login_screen(client: Node) -> LoginScreen:
-	return client.get_node("%LoginScreen")
-
-
-func _get_online_list(client: Node) -> OnlineList:
-	return client.get_node("%OnlineList")
-
-
-func _get_status(client: Node) -> String:
-	return (client.get_node("%Status") as Label).text
-
-
-func _get_try_again(client: Node) -> Button:
-	return client.get_node("%TryAgain")
 
 
 func _get_network_path(scene: PackedScene) -> String:

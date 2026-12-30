@@ -22,7 +22,7 @@ If a rule in a design page changes, change that page too.
 | [1. Connect](#1-connect) | A client connects from the browser, and an outdated one is refused | Done |
 | [2. Temporary login](#2-temporary-login) | You type a name and are in the world | Done |
 | [3. Clock sync](#3-clock-sync) | The client knows the server's time and the delay | Done |
-| [4a. Walk on the server](#4a-walk-on-the-server) | Two windows see each other walk | To do |
+| [4a. Walk on the server](#4a-walk-on-the-server) | Two windows see each other walk | Done |
 | [4b. Walk smoothly](#4b-walk-smoothly) | Your own character reacts at once, others move smoothly | To do |
 | [5. Change maps](#5-change-maps) | Characters move safely between two maps | To do |
 | [6. Real accounts and saving](#6-real-accounts-and-saving) | Passwords, characters and saved positions, in five parts | To do |

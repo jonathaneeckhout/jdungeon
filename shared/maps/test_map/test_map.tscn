@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://shared/maps/game_map.gd" id="1_rh7w8"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_dbxux"]
+vertices = PackedVector2Array(2905.6016, 985.60156, 2905.6016, 870.39844, 3814.3984, 25.601563, 3609.6016, 1766.3984, 3046.3984, 1766.3984, 3814.3984, 2534.3984, 3609.6016, 2329.6016, 3609.6016, 2214.3984, 25.601563, 2534.3984, 3046.3984, 2329.6016, 2585.6016, 1945.6016, 2585.6016, 1574.3984, 2214.3984, 1945.6016, 2214.3984, 1574.3984, 1369.6016, 1625.6016, 1369.6016, 294.39844, 1894.3984, 985.60156, 1254.3984, 1625.6016, 25.601563, 25.601563, 1254.3984, 294.39844, 1894.3984, 870.39844, 3161.6016, 2214.3984, 3161.6016, 1881.6016, 3609.6016, 1881.6016)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32Array(2, 5, 6, 7), PackedInt32Array(6, 5, 8, 9), PackedInt32Array(4, 9, 10, 11, 0), PackedInt32Array(10, 9, 8, 12), PackedInt32Array(13, 12, 14, 15, 16), PackedInt32Array(14, 12, 8, 17), PackedInt32Array(17, 8, 18, 19), PackedInt32Array(19, 18, 2, 15), PackedInt32Array(15, 2, 1, 20), PackedInt32Array(7, 21, 22, 23), PackedInt32Array(2, 7, 23), PackedInt32Array(2, 23, 3), PackedInt32Array(16, 0, 11, 13), PackedInt32Array(16, 15, 20)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(0, 0, 3840, 0, 3840, 2560, 0, 2560)])
+parsed_geometry_type = 0
+agent_radius = 25.6
+
+[node name="TestMap" type="Node2D" unique_id=1232784813]
+script = ExtResource("1_rh7w8")
+
+[node name="Ground" type="Polygon2D" parent="." unique_id=543997786]
+color = Color(0.24705882, 0.2901961, 0.20784314, 1)
+polygon = PackedVector2Array(0, 0, 3840, 0, 3840, 2560, 0, 2560)
+
+[node name="Squares" type="Polygon2D" parent="." unique_id=1287579473]
+color = Color(0.27450982, 0.32156864, 0.22352941, 1)
+polygon = PackedVector2Array(0, 0, 320, 0, 320, 320, 0, 320, 0, 640, 320, 640, 320, 960, 0, 960, 0, 1280, 320, 1280, 320, 1600, 0, 1600, 0, 1920, 320, 1920, 320, 2240, 0, 2240, 320, 320, 640, 320, 640, 640, 320, 640, 320, 960, 640, 960, 640, 1280, 320, 1280, 320, 1600, 640, 1600, 640, 1920, 320, 1920, 320, 2240, 640, 2240, 640, 2560, 320, 2560, 640, 0, 960, 0, 960, 320, 640, 320, 640, 640, 960, 640, 960, 960, 640, 960, 640, 1280, 960, 1280, 960, 1600, 640, 1600, 640, 1920, 960, 1920, 960, 2240, 640, 2240, 960, 320, 1280, 320, 1280, 640, 960, 640, 960, 960, 1280, 960, 1280, 1280, 960, 1280, 960, 1600, 1280, 1600, 1280, 1920, 960, 1920, 960, 2240, 1280, 2240, 1280, 2560, 960, 2560, 1280, 0, 1600, 0, 1600, 320, 1280, 320, 1280, 640, 1600, 640, 1600, 960, 1280, 960, 1280, 1280, 1600, 1280, 1600, 1600, 1280, 1600, 1280, 1920, 1600, 1920, 1600, 2240, 1280, 2240, 1600, 320, 1920, 320, 1920, 640, 1600, 640, 1600, 960, 1920, 960, 1920, 1280, 1600, 1280, 1600, 1600, 1920, 1600, 1920, 1920, 1600, 1920, 1600, 2240, 1920, 2240, 1920, 2560, 1600, 2560, 1920, 0, 2240, 0, 2240, 320, 1920, 320, 1920, 640, 2240, 640, 2240, 960, 1920, 960, 1920, 1280, 2240, 1280, 2240, 1600, 1920, 1600, 1920, 1920, 2240, 1920, 2240, 2240, 1920, 2240, 2240, 320, 2560, 320, 2560, 640, 2240, 640, 2240, 960, 2560, 960, 2560, 1280, 2240, 1280, 2240, 1600, 2560, 1600, 2560, 1920, 2240, 1920, 2240, 2240, 2560, 2240, 2560, 2560, 2240, 2560, 2560, 0, 2880, 0, 2880, 320, 2560, 320, 2560, 640, 2880, 640, 2880, 960, 2560, 960, 2560, 1280, 2880, 1280, 2880, 1600, 2560, 1600, 2560, 1920, 2880, 1920, 2880, 2240, 2560, 2240, 2880, 320, 3200, 320, 3200, 640, 2880, 640, 2880, 960, 3200, 960, 3200, 1280, 2880, 1280, 2880, 1600, 3200, 1600, 3200, 1920, 2880, 1920, 2880, 2240, 3200, 2240, 3200, 2560, 2880, 2560, 3200, 0, 3520, 0, 3520, 320, 3200, 320, 3200, 640, 3520, 640, 3520, 960, 3200, 960, 3200, 1280, 3520, 1280, 3520, 1600, 3200, 1600, 3200, 1920, 3520, 1920, 3520, 2240, 3200, 2240, 3520, 320, 3840, 320, 3840, 640, 3520, 640, 3520, 960, 3840, 960, 3840, 1280, 3520, 1280, 3520, 1600, 3840, 1600, 3840, 1920, 3520, 1920, 3520, 2240, 3840, 2240, 3840, 2560, 3520, 2560)
+polygons = [PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 21, 22, 23), PackedInt32Array(24, 25, 26, 27), PackedInt32Array(28, 29, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(36, 37, 38, 39), PackedInt32Array(40, 41, 42, 43), PackedInt32Array(44, 45, 46, 47), PackedInt32Array(48, 49, 50, 51), PackedInt32Array(52, 53, 54, 55), PackedInt32Array(56, 57, 58, 59), PackedInt32Array(60, 61, 62, 63), PackedInt32Array(64, 65, 66, 67), PackedInt32Array(68, 69, 70, 71), PackedInt32Array(72, 73, 74, 75), PackedInt32Array(76, 77, 78, 79), PackedInt32Array(80, 81, 82, 83), PackedInt32Array(84, 85, 86, 87), PackedInt32Array(88, 89, 90, 91), PackedInt32Array(92, 93, 94, 95), PackedInt32Array(96, 97, 98, 99), PackedInt32Array(100, 101, 102, 103), PackedInt32Array(104, 105, 106, 107), PackedInt32Array(108, 109, 110, 111), PackedInt32Array(112, 113, 114, 115), PackedInt32Array(116, 117, 118, 119), PackedInt32Array(120, 121, 122, 123), PackedInt32Array(124, 125, 126, 127), PackedInt32Array(128, 129, 130, 131), PackedInt32Array(132, 133, 134, 135), PackedInt32Array(136, 137, 138, 139), PackedInt32Array(140, 141, 142, 143), PackedInt32Array(144, 145, 146, 147), PackedInt32Array(148, 149, 150, 151), PackedInt32Array(152, 153, 154, 155), PackedInt32Array(156, 157, 158, 159), PackedInt32Array(160, 161, 162, 163), PackedInt32Array(164, 165, 166, 167), PackedInt32Array(168, 169, 170, 171), PackedInt32Array(172, 173, 174, 175), PackedInt32Array(176, 177, 178, 179), PackedInt32Array(180, 181, 182, 183), PackedInt32Array(184, 185, 186, 187), PackedInt32Array(188, 189, 190, 191)]
+
+[node name="Paths" type="NavigationRegion2D" parent="." unique_id=32232715]
+navigation_polygon = SubResource("NavigationPolygon_dbxux")
+
+[node name="LongWall" type="Polygon2D" parent="Paths" unique_id=862007069]
+position = Vector2(1280, 320)
+color = Color(0.5411765, 0.5137255, 0.47058824, 1)
+polygon = PackedVector2Array(0, 0, 64, 0, 64, 1280, 0, 1280)
+
+[node name="Shelf" type="Polygon2D" parent="Paths" unique_id=785797131]
+position = Vector2(1920, 896)
+color = Color(0.5411765, 0.5137255, 0.47058824, 1)
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 64, 0, 64)
+
+[node name="Block" type="Polygon2D" parent="Paths" unique_id=1188564543]
+position = Vector2(2240, 1600)
+color = Color(0.5411765, 0.5137255, 0.47058824, 1)
+polygon = PackedVector2Array(0, 0, 320, 0, 320, 320, 0, 320)
+
+[node name="PenTop" type="Polygon2D" parent="Paths" unique_id=165361249]
+position = Vector2(3072, 1792)
+color = Color(0.5411765, 0.5137255, 0.47058824, 1)
+polygon = PackedVector2Array(0, 0, 512, 0, 512, 64, 0, 64)
+
+[node name="PenBottom" type="Polygon2D" parent="Paths" unique_id=189910933]
+position = Vector2(3072, 2240)
+color = Color(0.5411765, 0.5137255, 0.47058824, 1)
+polygon = PackedVector2Array(0, 0, 512, 0, 512, 64, 0, 64)
+
+[node name="PenLeft" type="Polygon2D" parent="Paths" unique_id=1950721874]
+position = Vector2(3072, 1856)
+color = Color(0.5411765, 0.5137255, 0.47058824, 1)
+polygon = PackedVector2Array(0, 0, 64, 0, 64, 384, 0, 384)
+
+[node name="Arrival" type="Marker2D" parent="." unique_id=345258494]
+position = Vector2(640, 960)

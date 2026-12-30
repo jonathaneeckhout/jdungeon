@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://server/maps/running_map.gd" id="1_running"]
+[ext_resource type="PackedScene" path="res://shared/maps/test_map/test_map.tscn" id="2_map"]
+
+[node name="RunningMap" type="SubViewport"]
+disable_3d = true
+gui_disable_input = true
+render_target_update_mode = 0
+script = ExtResource("1_running")
+
+[node name="Map" parent="." instance=ExtResource("2_map")]

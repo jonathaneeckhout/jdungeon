@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://client/characters/character.gd" id="1_character"]
+
+[node name="Character" type="Node2D"]
+script = ExtResource("1_character")
+
+[node name="Body" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-22, 0, -26, -60, -14, -78, -16, -102, 0, -115, 16, -102, 14, -78, 26, -60, 22, 0)
+
+[node name="Name" type="Label" parent="."]
+offset_left = -150.0
+offset_top = -152.0
+offset_right = 150.0
+offset_bottom = -120.0
+horizontal_alignment = 1

@@ -61,7 +61,7 @@ That place is the scene `shared/network/network.tscn`. Both start scenes include
 
 **Network version:** before any message, both sides compare one number, `Network.VERSION`. If it differs, the server does not let the client in, and the client says that an update is needed. Every pull request that adds, removes or changes a message raises this number. Godot numbers the messages, so without this check a message from an old client can arrive as a different one.
 
-**Positions** go out as one compact message per player, 10 times per second. It holds the number of the server step and the position of every character that player is told about. All positions in it are from the same moment. If a player's connection falls behind, the server skips position messages for that player and later sends the newest one.
+**Positions** go out as one compact message per player, 10 times per second. It holds the number of the server step and the position of every character that player is told about. All positions in it are from the same moment. If a player's connection falls behind, the server skips position messages for that player and later sends the newest one. It has fallen behind when more than 4 KB still waits to be sent, which is a guess.
 
 **Everything else** has its own message and is never skipped: a character appearing or disappearing, health, effects, skills, loot, chat, and all requests from the player.
 
@@ -114,7 +114,7 @@ The handover works like this:
 
 ## Limits against abuse
 
-- Requests beyond 30 per second from one player are ignored. A player who keeps flooding the server is disconnected.
+- Requests beyond 30 per second from one player are ignored. A player who keeps flooding the server is disconnected: more than 30 in each of 5 seconds in a row. The 5 seconds are a guess.
 - The server writes a log of gold, item and level changes with the reason for each, so mistakes and cheating can be traced. It does not log passwords.
 
 ## Technology

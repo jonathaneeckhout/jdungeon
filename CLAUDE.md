@@ -32,8 +32,9 @@ wrong, ask the person you work with instead of choosing one silently.
   `addons/gut`. Leave those out of commits. Do commit the `.uid` file next to each new
   script.
 - **Node paths matter:** client and server must both have the messages at `Main/Network`.
-- **Every message a client can send** checks `multiplayer.is_server()`, because Godot
-  also lets clients call those messages on each other.
+- **Every message a client can send** starts with `_is_request_accepted()`. It checks
+  `multiplayer.is_server()`, because Godot also lets clients call those messages on each
+  other, and it limits the number of requests.
 - **`addons/`** is code from others. Change it only in a pull request that updates the
   add-on.
 - **Open editor:** Jonathan often has the project open in Godot. If the Godot AI tools
