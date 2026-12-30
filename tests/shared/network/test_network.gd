@@ -215,13 +215,37 @@ func test_a_lost_connection_leads_back_to_the_login_screen() -> void:
 	assert_true(await _wait_for_list(anna, ["Anna (you)"]))
 
 
+func test_clients_with_and_without_delay_know_the_same_server_step() -> void:
+	var server: Node = _start_side(ServerMain)
+	var fast: Node = _start_side(ClientMain)
+	var slow: Node = _start_side(ClientMain, Network.VERSION, true, 200)
+	assert_true(await _wait_for_status(fast, "Connected"))
+	assert_true(await _wait_for_status(slow, "Connected"))
+	await wait_seconds(1.5)
+
+	var fast_clock: ServerClock = fast.get("_clock")
+	var slow_clock: ServerClock = slow.get("_clock")
+	var now: float = Time.get_ticks_usec() / 1_000_000.0
+	assert_between(fast_clock.get_delay(), 0.0, 0.1)
+	assert_between(slow_clock.get_delay(), 0.2, 0.3)
+	# One step is 0.05 seconds.
+	assert_almost_eq(fast_clock.get_step(now), float(server.get("_step")), 2.0)
+	assert_almost_eq(slow_clock.get_step(now), fast_clock.get_step(now), 1.0)
+	assert_true((slow.get_node("%ClockText") as Label).visible)
+
+	_stop_side(server)
+	assert_true(await _wait_for_status(slow, "Connection lost"))
+	await wait_process_frames(2)
+	assert_false((slow.get_node("%ClockText") as Label).visible, "nothing is known any more")
+
+
 func test_both_start_scenes_have_the_network_at_the_same_path() -> void:
 	assert_eq(_get_network_path(ServerMain), "Main/Network")
 	assert_eq(_get_network_path(ClientMain), "Main/Network")
 
 
 func _start_side(
-	scene: PackedScene, version: int = Network.VERSION, dev_login: bool = true
+	scene: PackedScene, version: int = Network.VERSION, dev_login: bool = true, delay: int = 0
 ) -> Node:
 	var side: Node = Node.new()
 	add_child_autofree(side)
@@ -230,6 +254,8 @@ func _start_side(
 	main.set("port", PORT)
 	if scene == ServerMain:
 		main.set("dev_login", dev_login)
+	else:
+		main.set("delay", delay)
 	(main.get_node("Network") as Network).version = version
 	side.add_child(main)
 	_sides.append(main)

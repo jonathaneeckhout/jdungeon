@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://shared/network/network.tscn" id="2_network"]
 [ext_resource type="PackedScene" path="res://client/login/login_screen.tscn" id="3_login"]
 [ext_resource type="PackedScene" path="res://client/characters/online_list.tscn" id="4_list"]
+[ext_resource type="PackedScene" path="res://client/clock/clock_text.tscn" id="5_d65x8"]
 
 [node name="Main" type="Node" unique_id=1718158221]
 script = ExtResource("1_main")
@@ -31,12 +32,18 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Try again"
 
-[node name="LoginScreen" parent="Center/Box" instance=ExtResource("3_login")]
+[node name="LoginScreen" parent="Center/Box" unique_id=638764506 instance=ExtResource("3_login")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 
-[node name="OnlineList" parent="Center/Box" instance=ExtResource("4_list")]
+[node name="OnlineList" parent="Center/Box" unique_id=1503600819 instance=ExtResource("4_list")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+
+[node name="ClockText" parent="." unique_id=626192516 instance=ExtResource("5_d65x8")]
+unique_name_in_owner = true
+
+[node name="ClockTimer" type="Timer" parent="." unique_id=478161622]
+unique_name_in_owner = true

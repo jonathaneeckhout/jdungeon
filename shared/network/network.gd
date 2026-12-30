@@ -23,11 +23,17 @@ signal enter_refused(reason: String)
 signal character_appeared(character_id: int, character_name: String)
 ## Client: a character is no longer in the world.
 signal character_disappeared(character_id: int)
+## Server: a client asks for the server's time.
+signal time_requested(peer_id: int, sent_at: float)
+## Client: the server was at this step when it answered the question sent at that time.
+signal time_received(sent_at: float, server_step: float)
 ## Both: the other side has another network version. No message can be sent to it.
 signal version_refused(peer_id: int)
 
 ## Raise this in every pull request that adds, removes or changes a message.
-const VERSION: int = 2
+const VERSION: int = 3
+## Both sides count time in steps of the server.
+const STEPS_PER_SECOND: int = 20
 const DEFAULT_ADDRESS: String = "localhost"
 const DEFAULT_PORT: int = 9080
 
@@ -76,6 +82,18 @@ func send_character_disappeared(peer_id: int, character_id: int) -> void:
 	_receive_character_disappeared.rpc_id(peer_id, character_id)
 
 
+## Client: ask for the server's time. The answer repeats [param sent_at], the time on the
+## client's own clock.
+func send_time_request(sent_at: float) -> void:
+	_request_time.rpc_id(MultiplayerPeer.TARGET_PEER_SERVER, sent_at)
+
+
+## Server: tell one client the time. The part of [param server_step] after the point is how
+## far the server is on the way to the next step.
+func send_time(peer_id: int, sent_at: float, server_step: float) -> void:
+	_receive_time.rpc_id(peer_id, sent_at, server_step)
+
+
 @rpc("any_peer", "call_remote", "reliable")
 func _request_hello() -> void:
 	# Godot also lets clients call "any_peer" messages on each other.
@@ -112,6 +130,17 @@ func _receive_character_appeared(character_id: int, character_name: String) -> v
 @rpc("authority", "call_remote", "reliable")
 func _receive_character_disappeared(character_id: int) -> void:
 	character_disappeared.emit(character_id)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _request_time(sent_at: float) -> void:
+	if multiplayer.is_server():
+		time_requested.emit(multiplayer.get_remote_sender_id(), sent_at)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _receive_time(sent_at: float, server_step: float) -> void:
+	time_received.emit(sent_at, server_step)
 
 
 func _on_peer_authenticating(peer_id: int) -> void:

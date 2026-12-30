@@ -83,6 +83,12 @@ MultiplayerSynchronizer and MultiplayerSpawner are not used for characters. In a
 
 The client predicts only its own character's walking. It shows everything else as the server reports it. Characters [walk through each other](../gameplay/controls.md#details-of-moving-and-clicking), so both paths depend only on the map and rarely differ.
 
+## Clock
+
+The client asks the server for its time 4 times per second and estimates from the last 5 answers how long messages take and which step the server is at. It takes the step from the fastest answer, so one slow answer does not make the estimate jump. After a pause, such as a hidden browser tab, the estimate is right again within 2 seconds. These numbers are guesses.
+
+The client uses this clock only to show things. The server sends the client's time back with the answer, but never uses it.
+
 ## Maps on the server
 
 The one server program runs both maps, each as its own separate Godot world. Walls, paths and characters on one map do not affect the other. A player is only told about characters on their own map, except for party members and friends as described in the [multiplayer rules](../gameplay/multiplayer_rules.md).
