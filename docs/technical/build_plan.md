@@ -19,13 +19,18 @@ If a rule in a design page changes, change that page too.
 
 | Step | Result | Status |
 | --- | --- | --- |
-| [1. Connect](#1-connect) | A client connects, and an outdated one is refused | Partly there |
+| [1. Connect](#1-connect) | A client connects from the browser, and an outdated one is refused | Partly there |
 | [2. Temporary login](#2-temporary-login) | You type a name and are in the world | To do |
 | [3. Clock sync](#3-clock-sync) | The client knows the server's time and the delay | To do |
 | [4a. Walk on the server](#4a-walk-on-the-server) | Two windows see each other walk | To do |
 | [4b. Walk smoothly](#4b-walk-smoothly) | Your own character reacts at once, others move smoothly | To do |
 | [5. Change maps](#5-change-maps) | Characters move safely between two maps | To do |
 | [6. Real accounts and saving](#6-real-accounts-and-saving) | Passwords, characters and saved positions, in five parts | To do |
+
+**Check by hand** means in the browser, unless the step says otherwise, because the game
+must [work there first](server_and_network.md#technology). Use Chrome, and repeat it in
+Firefox before a step is done. Place two browser windows side by side: a hidden tab is
+paused. While building, desktop windows are quicker.
 
 Commands are in [Project setup](project_setup.md). Options marked **new** do not exist
 until the step that adds them.
@@ -37,6 +42,8 @@ answers, and the client shows "Connected". Tests cover this.
 
 **Build**
 
+- The [browser build](#the-browser-build), and how to make and open it in
+  [Project setup](project_setup.md).
 - A network version: one number in `shared/network`, raised in every pull request that
   adds, removes or changes a message.
 - A check of that number before any message is sent. Use the authentication phase of
@@ -54,7 +61,8 @@ server.
 
 **Check by hand**
 
-- [ ] Start the server and a client. The client shows "Connected".
+- [ ] Start the server and open the game in Chrome, in Firefox and as a desktop window.
+      All three show "Connected".
 - [ ] Stop the server. The client says that the connection is lost. Start the server
       again and press "Try again". The client connects.
 - [ ] Change the network version, start only the server, and change it back. Then start
@@ -104,6 +112,8 @@ login with the same name is refused, while a real account
 - **New** option `--delay=150` for the [slow connection test](server_and_network.md#testing-with-several-players).
   It adds that many milliseconds to the round trip, half in each direction, and keeps
   messages in order. It works in debug builds only.
+- Options in the address of the page, such as `?delay=150`, because a browser has no
+  command line.
 - A small text in the corner with the delay and the estimated server step.
 
 The client uses this clock only to show things. The server
@@ -219,9 +229,6 @@ The rules for all of them are in
 **To decide before 6a:** which Argon2id add-on to use. None has been chosen, and the two
 found so far are little used or not stable. This is about passwords, so Jonathan decides.
 
-**To decide before 6b:** the browser build below. The design wants the login form to be
-web page fields, which cannot be built or tried without it.
-
 **Leave out:** health, items, gold and quests, because they do not exist yet.
 
 **Not ready for real players after this step.** That also needs an encrypted connection,
@@ -230,10 +237,27 @@ hosting, and the open points at the end of
 
 ## The browser build
 
-The game must [work in the browser first](server_and_network.md#technology), but the
-project has no export settings yet, by choice. Steps 1 to 5 can therefore only be checked
-in desktop windows.
+Part of step 1. It was tried with Godot 4.8 on the project as it was before step 1: two
+Chromium tabs connected to the server, and the build is 32 MB, or 10 MB if the web host
+compresses it. Firefox was not tried.
 
-**Proposal, not decided:** add a browser build right after step 4b and repeat its checks
-in Chrome and Firefox. Problems with smooth movement or hidden tabs then show up before
-more is built on top.
+- **Export templates:** each developer installs them once, in the editor under
+  **Editor → Manage Export Templates**.
+- **Preset:** `export_presets.cfg` with one preset called "Web", marked as runnable, that
+  exports to `build/web/index.html`. Git already ignores `build`. The file is committed,
+  so it must never hold a password or key.
+- **Threads and extensions off:** `variant/thread_support` and
+  `variant/extensions_support` are both `false`, as the
+  [design asks](server_and_network.md#technology).
+- **Left out of the build:** `exclude_filter="addons/*, server/*, tests/*, build/*"`.
+  Players do not need these, and the last one keeps an older build out of the new one.
+- **Command:** the folder `build/web` must exist first.
+
+  ```bash
+  godot --headless --export-debug Web
+  ```
+
+- **Opening it:** the page must come from a web server, not from a file. The editor has
+  **Run in Browser** under **Remote Deploy**, which was not tried. Without the editor,
+  `python3 -m http.server 8000 --bind 127.0.0.1` in `build/web` works, at
+  `http://localhost:8000`.
