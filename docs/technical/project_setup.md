@@ -91,8 +91,9 @@ godot --headless --import
 Read the output, not only the last line. GUT skips a test file with a script error and
 still says that all tests passed.
 
-GUT 9.7.1 is made for Godot 4.7. Update it when there is a version for Godot 4.8. Until
-then, Godot changes some `.import` files in `addons/gut`. Leave those out of your commits.
+GUT 9.7.1 is made for Godot 4.7. Update it when there is a version for Godot 4.8. Its
+`.import` files already have the settings that Godot 4.8 adds. If Godot changes them again,
+leave that out of your commits.
 
 ## Check the formatting
 
