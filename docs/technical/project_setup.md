@@ -29,7 +29,7 @@ the Godot program on your computer.
 1. Start the server from the project folder:
 
    ```bash
-   godot --headless res://server/main.tscn
+   godot --headless res://server/main.tscn -- --dev-login
    ```
 
 2. Start a client by pressing **Run Project** in the editor, or with:
@@ -38,11 +38,17 @@ the Godot program on your computer.
    godot
    ```
 
-The client shows "Connected" when the server has answered. It uses port 9080 on your own
-computer. To change that, put the options after `--`:
+The client shows "Connected" when the server has answered. Type a name of 3 to 16 letters
+and press **Enter** to be in the world.
+
+`--dev-login` lets anyone enter with any name, without a password. The server then only
+accepts connections from your own computer. Without this option it refuses every login.
+**Never use it on a server for real players.**
+
+The game uses port 9080 on your own computer. To change that, put the options after `--`:
 
 ```bash
-godot --headless res://server/main.tscn -- --port=9000
+godot --headless res://server/main.tscn -- --dev-login --port=9000
 godot -- --address=localhost --port=9000
 ```
 
@@ -83,7 +89,7 @@ this up once on each computer, because Godot does not store it in the project:
    arguments:
 
    ```text
-   --headless --scene res://server/main.tscn
+   --headless --scene res://server/main.tscn -- --dev-login
    ```
 
 4. Leave the other two empty. They become the clients.

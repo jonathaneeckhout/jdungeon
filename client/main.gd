@@ -9,11 +9,18 @@ var _was_connected: bool = false
 @onready var _network: Network = $Network
 @onready var _status: Label = %Status
 @onready var _try_again: Button = %TryAgain
+@onready var _login_screen: LoginScreen = %LoginScreen
+@onready var _online_list: OnlineList = %OnlineList
 
 
 func _ready() -> void:
 	_network.welcome_received.connect(_on_welcome_received)
 	_network.version_refused.connect(_on_version_refused)
+	_network.entered.connect(_on_entered)
+	_network.enter_refused.connect(_login_screen.show_problem)
+	_network.character_appeared.connect(_online_list.add_character)
+	_network.character_disappeared.connect(_online_list.remove_character)
+	_login_screen.enter_pressed.connect(_network.send_enter)
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
 	multiplayer.connection_failed.connect(_on_connection_ended)
 	multiplayer.server_disconnected.connect(_on_connection_ended)
@@ -57,6 +64,12 @@ func _on_connected_to_server() -> void:
 
 func _on_welcome_received() -> void:
 	_show_status("Connected")
+	_login_screen.open()
+
+
+func _on_entered(character_id: int) -> void:
+	_login_screen.hide()
+	_online_list.open(character_id)
 
 
 func _on_version_refused(_peer_id: int) -> void:
@@ -65,5 +78,7 @@ func _on_version_refused(_peer_id: int) -> void:
 
 
 func _on_connection_ended() -> void:
+	_login_screen.hide()
+	_online_list.hide()
 	_show_status("Connection lost" if _was_connected else "The server does not answer")
 	_try_again.show()
