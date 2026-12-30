@@ -20,7 +20,7 @@ If a rule in a design page changes, change that page too.
 | Step | Result | Status |
 | --- | --- | --- |
 | [1. Connect](#1-connect) | A client connects from the browser, and an outdated one is refused | Done |
-| [2. Temporary login](#2-temporary-login) | You type a name and are in the world | To do |
+| [2. Temporary login](#2-temporary-login) | You type a name and are in the world | Done |
 | [3. Clock sync](#3-clock-sync) | The client knows the server's time and the delay | To do |
 | [4a. Walk on the server](#4a-walk-on-the-server) | Two windows see each other walk | To do |
 | [4b. Walk smoothly](#4b-walk-smoothly) | Your own character reacts at once, others move smoothly | To do |
@@ -225,6 +225,12 @@ The rules for all of them are in
 | **6c. Characters** | Character list, create with class and name, delete. A class is only stored, it does nothing yet. | Two accounts cannot use the same character name. A deleted name stays reserved. |
 | **6d. Saving and logging out** | Save the position, and log out with the countdown outside a safe area. One test map gets a safe area. | Stop the server by force. At most 30 seconds of walking are lost. |
 | **6e. Reconnecting** | Reconnect without a password, and come back in the [right place](../gameplay/accounts_and_characters.md#where-and-how-the-player-comes-back). | Restart the server while a client is in the wild. The player is back on the same spot. |
+
+**For 6e, leaving the page:** when a player opens another page in the same tab, Chromium
+keeps the game paused in memory with its connection open. The character then stays in the
+world and its name stays taken. The browser build must close the connection when the player
+leaves the page, so that it counts as losing the connection. Check by hand: open another
+address in the tab of one player, and the other player sees the character disappear.
 
 **To decide before 6a:** which Argon2id add-on to use. None has been chosen, and the two
 found so far are little used or not stable. This is about passwords, so Jonathan decides.

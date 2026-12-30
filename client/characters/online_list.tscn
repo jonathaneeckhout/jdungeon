@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://client/characters/online_list.gd" id="1_list"]
+
+[node name="OnlineList" type="Label"]
+horizontal_alignment = 1
+script = ExtResource("1_list")

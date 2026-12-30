@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://client/login/login_screen.gd" id="1_login"]
+
+[node name="LoginScreen" type="VBoxContainer"]
+custom_minimum_size = Vector2(300, 0)
+script = ExtResource("1_login")
+
+[node name="Name" type="LineEdit" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Name"
+keep_editing_on_text_submit = true
+
+[node name="Enter" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Enter"
+
+[node name="Problem" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1

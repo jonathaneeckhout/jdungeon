@@ -115,17 +115,121 @@ func test_try_again_when_the_connection_is_lost() -> void:
 	assert_false(_get_try_again(client).visible)
 
 
+func test_players_in_the_world_see_each_other() -> void:
+	_start_side(ServerMain)
+	var anna: Node = await _start_client_in_world("anna")
+	assert_true(await _wait_for_list(anna, ["Anna (you)"]))
+	assert_false(_get_login_screen(anna).visible)
+
+	var bert: Node = await _start_client_in_world("BERT")
+	assert_true(await _wait_for_list(bert, ["Anna", "Bert (you)"]))
+	assert_true(await _wait_for_list(anna, ["Anna (you)", "Bert"]))
+
+
+func test_a_name_can_be_used_again_after_its_player_left() -> void:
+	_start_side(ServerMain)
+	var anna: Node = await _start_client_in_world("Anna")
+	var bert: Node = await _start_client_in_world("Bert")
+	assert_true(await _wait_for_list(anna, ["Anna (you)", "Bert"]))
+
+	_stop_side(bert)
+	assert_true(await _wait_for_list(anna, ["Anna (you)"]))
+
+	await _start_client_in_world("Bert")
+	assert_true(await _wait_for_list(anna, ["Anna (you)", "Bert"]))
+
+
+func test_a_refused_name_says_why_and_can_be_corrected() -> void:
+	_start_side(ServerMain)
+	var anna: Node = await _start_client_in_world("Anna")
+	var other: Node = await _start_client_at_login()
+
+	_enter(other, "anna")
+	assert_true(await _wait_for_problem(other, "Anna is already in the world"))
+	_enter(other, "Al")
+	assert_true(await _wait_for_problem(other, "A name has 3 to 16 letters"))
+	_enter(other, "Bert2")
+	assert_true(await _wait_for_problem(other, "A name has only letters from A to Z"))
+	assert_true(_get_login_screen(other).visible)
+	assert_true(await _wait_for_list(anna, ["Anna (you)"]))
+
+	_enter(other, "Bert")
+	assert_true(await _wait_for_list(other, ["Anna", "Bert (you)"]))
+
+
+func test_a_changed_client_cannot_enter_twice() -> void:
+	_start_side(ServerMain)
+	var anna: Node = await _start_client_in_world("Anna")
+	assert_true(await _wait_for_list(anna, ["Anna (you)"]))
+	var network: Network = anna.get_node("Network")
+	watch_signals(network)
+
+	network.send_enter("Bert")
+
+	assert_true(await wait_for_signal(network.enter_refused, TIMEOUT))
+	assert_signal_emitted_with_parameters(
+		network, "enter_refused", ["You are already in the world"]
+	)
+	assert_signal_not_emitted(network, "character_appeared")
+
+
+func test_a_changed_client_cannot_send_a_request_to_another_client() -> void:
+	_start_side(ServerMain)
+	var anna: Node = await _start_client_in_world("Anna")
+	var bert: Node = await _start_client_in_world("Bert")
+	var anna_network: Network = anna.get_node("Network")
+	var bert_network: Network = bert.get_node("Network")
+	watch_signals(anna_network)
+
+	bert_network._request_enter.rpc_id(anna.multiplayer.get_unique_id(), "Carl")
+
+	await wait_seconds(0.5)
+	assert_signal_not_emitted(anna_network, "enter_requested")
+
+
+func test_nobody_can_enter_without_the_development_login() -> void:
+	_start_side(ServerMain, Network.VERSION, false)
+	var client: Node = await _start_client_at_login()
+
+	_enter(client, "Anna")
+
+	assert_true(await _wait_for_problem(client, "This server does not accept logins"))
+	assert_true(_get_login_screen(client).visible)
+	assert_false(_get_online_list(client).visible)
+
+
+func test_a_lost_connection_leads_back_to_the_login_screen() -> void:
+	var server: Node = _start_side(ServerMain)
+	var anna: Node = await _start_client_in_world("Anna")
+	_stop_side(server)
+	assert_true(await _wait_for_status(anna, "Connection lost"))
+	assert_false(_get_online_list(anna).visible)
+	assert_false(_get_login_screen(anna).visible)
+
+	_start_side(ServerMain)
+	_get_try_again(anna).pressed.emit()
+
+	assert_true(await _wait_for_status(anna, "Connected"))
+	assert_true(_get_login_screen(anna).visible)
+	_enter(anna, "Anna")
+	assert_true(await _wait_for_list(anna, ["Anna (you)"]))
+
+
 func test_both_start_scenes_have_the_network_at_the_same_path() -> void:
 	assert_eq(_get_network_path(ServerMain), "Main/Network")
 	assert_eq(_get_network_path(ClientMain), "Main/Network")
 
 
-func _start_side(scene: PackedScene, version: int = Network.VERSION) -> Node:
+func _start_side(
+	scene: PackedScene, version: int = Network.VERSION, dev_login: bool = true
+) -> Node:
 	var side: Node = Node.new()
 	add_child_autofree(side)
 	get_tree().set_multiplayer(MultiplayerAPI.create_default_interface(), side.get_path())
 	var main: Node = scene.instantiate()
 	main.set("port", PORT)
+	if scene == ServerMain:
+		main.set("dev_login", dev_login)
 	(main.get_node("Network") as Network).version = version
 	side.add_child(main)
 	_sides.append(main)
@@ -162,6 +266,45 @@ func _stop_side(main: Node) -> void:
 
 func _wait_for_status(client: Node, status: String) -> bool:
 	return await wait_until(func() -> bool: return _get_status(client) == status, TIMEOUT)
+
+
+func _start_client_at_login() -> Node:
+	var client: Node = _start_side(ClientMain)
+	assert_true(await _wait_for_status(client, "Connected"))
+	return client
+
+
+func _start_client_in_world(character_name: String) -> Node:
+	var client: Node = await _start_client_at_login()
+	_enter(client, character_name)
+	var in_world: Callable = func() -> bool: return _get_online_list(client).visible
+	assert_true(await wait_until(in_world, TIMEOUT), "%s is in the world" % character_name)
+	return client
+
+
+func _enter(client: Node, character_name: String) -> void:
+	(_get_login_screen(client).get_node("%Name") as LineEdit).text = character_name
+	(_get_login_screen(client).get_node("%Enter") as Button).pressed.emit()
+
+
+func _wait_for_list(client: Node, names: Array[String]) -> bool:
+	var expected: String = "\n".join(["In the world:"] + names)
+	return await wait_until(
+		func() -> bool: return _get_online_list(client).text == expected, TIMEOUT
+	)
+
+
+func _wait_for_problem(client: Node, problem: String) -> bool:
+	var label: Label = _get_login_screen(client).get_node("%Problem")
+	return await wait_until(func() -> bool: return label.text == problem, TIMEOUT)
+
+
+func _get_login_screen(client: Node) -> LoginScreen:
+	return client.get_node("%LoginScreen")
+
+
+func _get_online_list(client: Node) -> OnlineList:
+	return client.get_node("%OnlineList")
 
 
 func _get_status(client: Node) -> String:

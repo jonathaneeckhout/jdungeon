@@ -13,11 +13,21 @@ extends Node
 signal hello_received(peer_id: int)
 ## Client: the server has answered the hello.
 signal welcome_received
+## Server: a client wants to enter the world with this name.
+signal enter_requested(peer_id: int, character_name: String)
+## Client: the player is in the world as the character with this id.
+signal entered(character_id: int)
+## Client: the player cannot enter the world with that name.
+signal enter_refused(reason: String)
+## Client: a character is in the world. The player's own character is reported too.
+signal character_appeared(character_id: int, character_name: String)
+## Client: a character is no longer in the world.
+signal character_disappeared(character_id: int)
 ## Both: the other side has another network version. No message can be sent to it.
 signal version_refused(peer_id: int)
 
 ## Raise this in every pull request that adds, removes or changes a message.
-const VERSION: int = 1
+const VERSION: int = 2
 const DEFAULT_ADDRESS: String = "localhost"
 const DEFAULT_PORT: int = 9080
 
@@ -41,6 +51,31 @@ func send_welcome(peer_id: int) -> void:
 	_receive_welcome.rpc_id(peer_id)
 
 
+## Client: ask to enter the world with this name.
+func send_enter(character_name: String) -> void:
+	_request_enter.rpc_id(MultiplayerPeer.TARGET_PEER_SERVER, character_name)
+
+
+## Server: tell one client that it is in the world as this character.
+func send_entered(peer_id: int, character_id: int) -> void:
+	_receive_entered.rpc_id(peer_id, character_id)
+
+
+## Server: tell one client why it cannot enter the world.
+func send_enter_refused(peer_id: int, reason: String) -> void:
+	_receive_enter_refused.rpc_id(peer_id, reason)
+
+
+## Server: tell one client that a character is in the world.
+func send_character_appeared(peer_id: int, character_id: int, character_name: String) -> void:
+	_receive_character_appeared.rpc_id(peer_id, character_id, character_name)
+
+
+## Server: tell one client that a character is no longer in the world.
+func send_character_disappeared(peer_id: int, character_id: int) -> void:
+	_receive_character_disappeared.rpc_id(peer_id, character_id)
+
+
 @rpc("any_peer", "call_remote", "reliable")
 func _request_hello() -> void:
 	# Godot also lets clients call "any_peer" messages on each other.
@@ -51,6 +86,32 @@ func _request_hello() -> void:
 @rpc("authority", "call_remote", "reliable")
 func _receive_welcome() -> void:
 	welcome_received.emit()
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _request_enter(character_name: String) -> void:
+	if multiplayer.is_server():
+		enter_requested.emit(multiplayer.get_remote_sender_id(), character_name)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _receive_entered(character_id: int) -> void:
+	entered.emit(character_id)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _receive_enter_refused(reason: String) -> void:
+	enter_refused.emit(reason)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _receive_character_appeared(character_id: int, character_name: String) -> void:
+	character_appeared.emit(character_id, character_name)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _receive_character_disappeared(character_id: int) -> void:
+	character_disappeared.emit(character_id)
 
 
 func _on_peer_authenticating(peer_id: int) -> void:
