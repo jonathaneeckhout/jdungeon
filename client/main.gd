@@ -13,7 +13,8 @@ var _was_connected: bool = false
 @onready var _status: Label = %Status
 @onready var _try_again: Button = %TryAgain
 @onready var _login_screen: LoginScreen = %LoginScreen
-@onready var _online_list: OnlineList = %OnlineList
+@onready var _center: CenterContainer = %Center
+@onready var _world: World = %World
 @onready var _clock_text: ClockText = %ClockText
 @onready var _clock_timer: Timer = %ClockTimer
 
@@ -23,8 +24,10 @@ func _ready() -> void:
 	_network.version_refused.connect(_on_version_refused)
 	_network.entered.connect(_on_entered)
 	_network.enter_refused.connect(_login_screen.show_problem)
-	_network.character_appeared.connect(_online_list.add_character)
-	_network.character_disappeared.connect(_online_list.remove_character)
+	_network.character_appeared.connect(_world.add_character)
+	_network.character_disappeared.connect(_world.remove_character)
+	_network.positions_received.connect(_world.show_positions)
+	_world.walk_requested.connect(_network.send_walk)
 	_network.time_received.connect(_on_time_received)
 	_clock_timer.timeout.connect(_ask_server_time)
 	_login_screen.enter_pressed.connect(_network.send_enter)
@@ -99,7 +102,8 @@ func _on_time_received(sent_at: float, server_step: float) -> void:
 
 func _on_entered(character_id: int) -> void:
 	_login_screen.hide()
-	_online_list.open(character_id)
+	_center.hide()
+	_world.open(character_id)
 
 
 func _on_version_refused(_peer_id: int) -> void:
@@ -111,6 +115,7 @@ func _on_connection_ended() -> void:
 	_clock_timer.stop()
 	_clock.reset()
 	_login_screen.hide()
-	_online_list.hide()
+	_world.close()
+	_center.show()
 	_show_status("Connection lost" if _was_connected else "The server does not answer")
 	_try_again.show()

@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" path="res://server/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://shared/network/network.tscn" id="2_network"]
+[ext_resource type="PackedScene" path="res://server/maps/running_map.tscn" id="3_map"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
 
 [node name="Network" parent="." instance=ExtResource("2_network")]
+
+[node name="RunningMap" parent="." instance=ExtResource("3_map")]

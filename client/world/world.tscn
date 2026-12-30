@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://client/world/world.gd" id="1_world"]
+[ext_resource type="Script" path="res://client/world/walk_input.gd" id="2_input"]
+[ext_resource type="PackedScene" path="res://shared/maps/test_map/test_map.tscn" id="3_map"]
+
+[node name="World" type="Node2D"]
+script = ExtResource("1_world")
+
+[node name="Map" parent="." instance=ExtResource("3_map")]
+
+[node name="Characters" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="WalkInput" type="Node2D" parent="."]
+script = ExtResource("2_input")
+
+[node name="Camera" type="Camera2D" parent="."]
