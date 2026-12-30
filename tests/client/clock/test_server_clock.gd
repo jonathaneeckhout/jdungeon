@@ -72,6 +72,12 @@ func test_recovers_after_a_pause_in_which_the_clock_stood_still() -> void:
 	assert_almost_eq(_clock.get_step(3.25), _real_step(3.25) + skipped, CLOSE)
 
 
+func test_knows_when_the_requests_for_a_step_were_sent() -> void:
+	# 0.05 seconds to the server and 0.25 back, so the estimated step is wrong.
+	_clock.add_answer(10.0, 10.3, _real_step(10.05))
+	assert_almost_eq(_clock.get_sending_time(_real_step(20.05)), 20.0, CLOSE)
+
+
 func _real_step(now: float) -> float:
 	return FIRST_STEP + now * Network.STEPS_PER_SECOND
 

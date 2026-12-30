@@ -26,7 +26,7 @@ func _ready() -> void:
 	_network.enter_refused.connect(_login_screen.show_problem)
 	_network.character_appeared.connect(_world.add_character)
 	_network.character_disappeared.connect(_world.remove_character)
-	_network.positions_received.connect(_world.show_positions)
+	_network.positions_received.connect(_world.add_positions)
 	_world.walk_requested.connect(_network.send_walk)
 	_network.time_received.connect(_on_time_received)
 	_clock_timer.timeout.connect(_ask_server_time)
@@ -38,8 +38,10 @@ func _ready() -> void:
 	_connect_to_server()
 
 
-func _process(_delta: float) -> void:
-	_clock_text.show_clock(_clock, _get_time())
+func _process(delta: float) -> void:
+	var now: float = _get_time()
+	_clock_text.show_clock(_clock, now)
+	_world.advance(delta, now, _clock)
 
 
 func _connect_to_server() -> void:

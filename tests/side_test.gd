@@ -77,14 +77,14 @@ func _wait_for_status(client: Node, status: String) -> bool:
 	return await wait_until(func() -> bool: return _get_status(client) == status, TIMEOUT)
 
 
-func _start_client_at_login() -> Node:
-	var client: Node = _start_side(ClientMain)
+func _start_client_at_login(delay: int = 0) -> Node:
+	var client: Node = _start_side(ClientMain, Network.VERSION, true, delay)
 	assert_true(await _wait_for_status(client, "Connected"))
 	return client
 
 
-func _start_client_in_world(character_name: String) -> Node:
-	var client: Node = await _start_client_at_login()
+func _start_client_in_world(character_name: String, delay: int = 0) -> Node:
+	var client: Node = await _start_client_at_login(delay)
 	_enter(client, character_name)
 	var in_world: Callable = func() -> bool: return _get_world(client).visible
 	assert_true(await wait_until(in_world, TIMEOUT), "%s is in the world" % character_name)

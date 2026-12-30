@@ -61,3 +61,14 @@ func get_step(now: float) -> float:
 		return 0.0
 	var fastest: int = _delays.find(_delays.min())
 	return _first_steps[fastest] + now * Network.STEPS_PER_SECOND
+
+
+## Returns when the client sent the requests that arrived at this step of the server.
+func get_sending_time(server_step: float) -> float:
+	if not is_known():
+		return 0.0
+	var fastest: int = _delays.find(_delays.min())
+	var arrived_at: float = (server_step - _first_steps[fastest]) / Network.STEPS_PER_SECOND
+	# This is right even if one direction is slower than the other: the mistake in the estimated
+	# step and the mistake in "half of the delay" cancel out.
+	return arrived_at - _delays[fastest] / 2.0
